@@ -1,2 +1,2 @@
 # work-flow-station
-work-flow-configure gile
+work-flow-configure file
