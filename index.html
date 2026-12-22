@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IBM Cloud Work-Flow Station | Harish Tiwari</title>
+  <meta name="description" content="Interactive IBM Cloud internship work-flow station: learning journal, Cloudant document explorer and Watson voice demo.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">IBM Cloud Internship &middot; B.Tech CSE</p>
+      <h1>Work-Flow Station</h1>
+      <p class="subtitle">Harish Tiwari &mdash; Watson AI, Cloudant NoSQL &amp; hands-on cloud notes</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-tab="journal">Open Learning Journal</button>
+        <button class="btn btn-ghost" data-tab="cloudant">Explore Database</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap tabs-inner">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="journal">Learning Journal</button>
+      <button class="tab" data-tab="cloudant">Cloudant Explorer</button>
+      <button class="tab" data-tab="watson">Watson Voice Lab</button>
+      <button class="tab" data-tab="tests">Self-Check</button>
+    </div>
+  </nav>
+
+  <main class="wrap main">
+    <!-- OVERVIEW -->
+    <section id="overview" class="view active">
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <h2>What this station does</h2>
+        <p>A self-contained, dependency-free web app for the IBM Cloud internship workflow. It works completely <strong>offline</strong> using demo data, and can optionally connect directly to your own IBM Cloud services by entering credentials in the browser at runtime.</p>
+        <ul>
+          <li><strong>Learning Journal</strong> &mdash; Day 1 Watson Speech/Text and Day 2 Cloudant, with copyable <code>curl</code> commands.</li>
+          <li><strong>Cloudant Explorer</strong> &mdash; view, add, edit, search, delete and export JSON documents locally, or load live documents from your <code>harish_2004</code> database.</li>
+          <li><strong>Watson Voice Lab</strong> &mdash; try text-to-speech in your browser or call the Watson API with your own key.</li>
+          <li><strong>Self-Check</strong> &mdash; run built-in checks to verify the app logic without needing a server.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Key Takeaways &amp; Security</h2>
+        <h3>Takeaways</h3>
+        <ul id="takeaways"></ul>
+        <h3>Security Notes</h3>
+        <ul id="security-notes"></ul>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="journal" class="view">
+      <div id="journal-content"></div>
+    </section>
+
+    <!-- CLOUDANT -->
+    <section id="cloudant" class="view">
+      <div class="card">
+        <h2>Cloudant Document Explorer</h2>
+        <p>Demo database: <code>harish_2004</code>. Local changes are saved in your browser (<code>localStorage</code>). No API key is required for demo mode.</p>
+
+        <details class="connect-box">
+          <summary>Connect to live IBM Cloudant (optional)</summary>
+          <p class="muted">Credentials are kept in memory only and sent directly from your browser to IBM Cloud. Nothing is stored in GitHub or localStorage.</p>
+          <div class="form-grid">
+            <label>Cloudant URL
+              <input id="cloudant-url" type="url" placeholder="https://xxxx.cloudantnosqldb.appdomain.cloud">
+            </label>
+            <label>API Key
+              <input id="cloudant-key" type="password" placeholder="IBM Cloud IAM API key" autocomplete="off">
+            </label>
+            <label>Database name
+              <input id="cloudant-db" type="text" value="harish_2004">
+            </label>
+          </div>
+          <button class="btn btn-primary" id="load-live">Load live documents</button>
+          <p id="live-status" class="status" aria-live="polite"></p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>Documents <span id="doc-count" class="badge">0</span></h2>
+          <div class="toolbar">
+            <input id="doc-search" type="search" placeholder="Search documents...">
+            <button class="btn btn-ghost" id="export-json">Export JSON</button>
+            <button class="btn btn-ghost" id="reset-demo">Reset demo</button>
+          </div>
+        </div>
+        <div id="doc-list" class="doc-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="form-title">Add a document</h2>
+        <form id="doc-form" class="form-grid">
+          <label>id
+            <input name="id" required placeholder="harish002">
+          </label>
+          <label>name
+            <input name="name" required placeholder="Harish_Tiwari">
+          </label>
+          <label>department
+            <input name="department" placeholder="b_tech_cse">
+          </label>
+          <label>email
+            <input name="email" type="email" placeholder="example@example.com">
+          </label>
+          <label>subject
+            <input name="subject" placeholder="dbms">
+          </label>
+          <label>location
+            <input name="location" placeholder="prayagraj">
+          </label>
+          <label>lecture_response
+            <input name="lecture_response" placeholder="good">
+          </label>
+          <label>lab_response
+            <input name="lab_response" placeholder="Excellent">
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="save-doc">Save document</button>
+            <button class="btn btn-ghost" type="button" id="cancel-edit" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p id="form-status" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- WATSON -->
+    <section id="watson" class="view">
+      <div class="card">
+        <h2>Watson Voice Lab</h2>
+        <p>Try text-to-speech instantly with your browser's built-in voice, or call IBM Watson Text to Speech using your own service URL and API key.</p>
+        <label>Text to speak
+          <textarea id="tts-text" rows="3">Hello, this is the IBM Cloud Work-Flow Station.</textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="speak-local">Speak (browser)</button>
+          <button class="btn btn-ghost" id="speak-watson">Speak (Watson API)</button>
+          <button class="btn btn-ghost" id="stop-audio">Stop</button>
+        </div>
+
+        <details class="connect-box">
+          <summary>Watson Text to Speech credentials (optional)</summary>
+          <div class="form-grid">
+            <label>Service URL
+              <input id="watson-url" type="url" placeholder="https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/...">
+            </label>
+            <label>API Key
+              <input id="watson-key" type="password" placeholder="IBM Cloud IAM API key" autocomplete="off">
+            </label>
+          </div>
+        </details>
+        <p id="tts-status" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- TESTS -->
+    <section id="tests" class="view">
+      <div class="card">
+        <h2>Built-in Self-Check</h2>
+        <p>Verifies data loading, sample document structure, local CRUD operations and JSON export without any network calls.</p>
+        <button class="btn btn-primary" id="run-tests">Run checks</button>
+        <ul id="test-results" class="test-results"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">&copy; 2026 Harish Tiwari &middot; IBM Cloud Internship &middot; Work-Flow Station</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

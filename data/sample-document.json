@@ -1,0 +1,12 @@
+{
+  "_id": "1f1b6539702cf26e90fd8adf0bdce197",
+  "_rev": "2-bfd5d9f4f5eadbb55545279fa127062d",
+  "id": "harish001",
+  "name": "Harish_Tiwari",
+  "department": "b_tech_cse",
+  "email": "harishtiwari2005@gmail.com",
+  "subject": "dbms",
+  "location": "prayagraj",
+  "lecture_response": "good",
+  "lab_response": "Excellent"
+}
