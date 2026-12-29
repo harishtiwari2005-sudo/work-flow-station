@@ -1,18 +1,18 @@
 # IBM Cloud Work-Flow Station
 
-An interactive, **dependency-free** web app built for my IBM Cloud internship workflow — combining my Learning Journal (Watson AI, Cloudant NoSQL, and Node.js + Docker deployment to Docker Hub and IBM Cloud Container Registry), a Cloudant Document Explorer, a Watson Voice Lab, and a built-in Self-Check suite.
+An interactive, **dependency-free** web app and learning journal built for my IBM Cloud internship. Each internship task is documented as its **own separate day** — from Day 1 (Watson AI) to Day 6 (IBM Cloud Container Registry namespace) — with terminal commands, code, and real screenshots.
 
-![HTML5](https://img.shields.io/badge/HTML5-CSS3-17447c?style=flat-square)
+![HTML5 & CSS3](https://img.shields.io/badge/HTML5-CSS3-17447c?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20(no%20dependencies)-16794c?style=flat-square)
 ![IBM Cloud](https://img.shields.io/badge/IBM%20Cloud-Watson%20%7C%20Cloudant%20%7C%20ICR-0f62fe?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-Docker%20Hub%20%26%20ICR-2496ed?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-Docker%20Hub%20%26%20Minikube-2496ed?style=flat-square)
 
 - **Live demo (GitHub Pages):** https://harishtiwari2005-sudo.github.io/work-flow-station/
 - **Author:** Harish Tiwari — B.Tech (Computer Science & Engineering), Prayagraj
-- **Internship:** IBM Cloud (region: **Sydney, `au-syd`**)
+- **IBM Cloud region:** Sydney (`au-syd`)
 - **Docker Hub repository:** [`123harish/harish123`](https://hub.docker.com/r/123harish/harish123) (public, tag `latest`)
 - **IBM Cloud Container Registry image:** `au.icr.io/harishtiwari1/cloudprac:latest` (namespace `harishtiwari1`, Sydney)
-- **Companion learning journal repo:** [`harish-cloud-computing`](https://github.com/harishtiwari2005-sudo/harish-cloud-computing)
+- **Companion journal repo:** [`harish-cloud-computing`](https://github.com/harishtiwari2005-sudo/harish-cloud-computing)
 
 ---
 
@@ -21,22 +21,15 @@ An interactive, **dependency-free** web app built for my IBM Cloud internship wo
 - [Project Overview](#project-overview)
 - [Features (5 Modules)](#features-5-modules)
 - [Application Screenshots](#application-screenshots)
-- [How to Run (No Install Needed)](#how-to-run-no-install-needed)
+- [How to Run No Install Needed](#how-to-run-no-install-needed)
 - [Project Structure and Code Walkthrough](#project-structure-and-code-walkthrough)
-- [Sample Cloudant Document](#sample-cloudant-document)
-- [Connecting Live IBM Cloud Services (Optional)](#connecting-live-ibm-cloud-services-optional)
-- [Built-in Self-Check (10 Automated Checks)](#built-in-self-check-10-automated-checks)
-- [Day 3 Complete Process: Node.js, Docker, Docker Hub and IBM Cloud](#day-3-complete-process-nodejs-docker-docker-hub-and-ibm-cloud)
-  - [Results summary](#results-summary)
-  - [Docker project files (included in this repo)](#docker-project-files-included-in-this-repo)
-  - [Step 1: Build and test the Node.js app locally](#step-1-build-and-test-the-nodejs-app-locally)
-  - [Step 2: Build the Docker image and run a container](#step-2-build-the-docker-image-and-run-a-container)
-  - [Step 3: Push the image to Docker Hub](#step-3-push-the-image-to-docker-hub)
-  - [Step 4: IBM Cloud login, plugin and namespace harishtiwari1](#step-4-ibm-cloud-login-plugin-and-namespace-harishtiwari1)
-  - [Step 5: Push to IBM Cloud Container Registry and verify](#step-5-push-to-ibm-cloud-container-registry-and-verify)
-  - [Image vs Container — what gets pushed](#image-vs-container--what-gets-pushed)
-  - [Docker and IBM Cloud CLI command reference](#docker-and-ibm-cloud-cli-command-reference)
-  - [Errors I faced and how I fixed them](#errors-i-faced-and-how-i-fixed-them)
+- [Built-in Self-Check 10 Automated Checks](#built-in-self-check-10-automated-checks)
+- [Day 1: Watson Speech to Text and Text to Speech](#day-1-watson-speech-to-text-and-text-to-speech)
+- [Day 2: IBM Cloudant](#day-2-ibm-cloudant)
+- [Day 3: Docker Local Images and Containers](#day-3-docker-local-images-and-containers)
+- [Day 4: Docker Hub Push and Pull](#day-4-docker-hub-push-and-pull)
+- [Day 5: Minikube Local Kubernetes Cluster](#day-5-minikube-local-kubernetes-cluster)
+- [Day 6: Namespace harishtiwari1 and IBM Cloud Container Registry](#day-6-namespace-harishtiwari1-and-ibm-cloud-container-registry)
 - [Git and GitHub Pages Deployment Process](#git-and-github-pages-deployment-process)
 - [Security Notes](#security-notes)
 - [Author](#author)
@@ -45,66 +38,69 @@ An interactive, **dependency-free** web app built for my IBM Cloud internship wo
 
 ## Project Overview
 
-Work-Flow Station is a single-page application (SPA) made with plain **HTML, CSS, and JavaScript**. There is **no framework, no npm build step, and no backend server required** — everything runs directly in the browser.
+Work-Flow Station is a single-page application (SPA) written in plain **HTML, CSS, and JavaScript**.
 
-- **Offline-first:** It works completely offline using built-in demo data and saves edited documents in the browser's `localStorage`.
-- **Optional live mode:** You can optionally enter your own IBM Cloudant or Watson Text to Speech **URL + API key at runtime** to call the real IBM Cloud REST APIs. Those credentials stay **only in browser memory** and are never saved to disk or committed to git.
-- **Complete internship record:** It documents Day 1 (Watson Speech to Text / Text to Speech), Day 2 (IBM Cloudant), and Day 3 (Node.js + Docker image push to Docker Hub and IBM Cloud Container Registry) with commands and real screenshots.
+- **No build tools, no npm packages, no backend required** — open `index.html` and it runs.
+- **Offline-first:** Works without internet using demo data. Edited documents are saved in browser `localStorage`.
+- **Optional live API mode:** Enter your own IBM Cloudant or Watson API URL + API key in the browser to connect to real IBM Cloud services. Credentials stay **in browser memory only**.
+- **6-day Learning Journal inside the app:** Every task is its own day card (Day 1 to Day 6) with services badges, links, numbered steps, copyable command cards, and process screenshots.
 
 ## Features (5 Modules)
 
 | Tab | What it does |
 | --- | --- |
-| **Overview** | Internship stats cards (Internship Days, IBM Cloud Services, Database `harish_2004`, Region `au-syd`), what the station does, key takeaways, and security notes. |
-| **Learning Journal** | Day 1 (Watson STT / TTS), Day 2 (Cloudant), and Day 3 (Node.js + Docker + Docker Hub + IBM Cloud Container Registry) with step lists, service badges, resource links, copyable command cards, and the 9 Day 3 process screenshots inside the app. |
-| **Cloudant Explorer** | Works offline on the `harish_2004` sample document: **view, search, add, edit, delete, reset demo, and export JSON**. Also supports loading live documents from your own Cloudant database (read-only `GET` from browser). |
-| **Watson Voice Lab** | Instant text-to-speech using the browser's built-in `speechSynthesis` (no credentials needed), or live speech from **IBM Watson Text to Speech API** using your own URL + API key (`en-US_MichaelV3Voice`). Includes a Stop button. |
-| **Self-Check** | Runs **10 automated checks** in the browser covering data loading, journal/screenshot configuration, JSON validity, `_id`/`_rev`, required fields, DOM rendering, search filtering, empty state, and state restoration. |
+| **Overview** | Internship stats cards (Internship Days `6`, IBM Cloud Services `4`, Database `harish_2004`, Region `au-syd`), key takeaways, and security notes. |
+| **Learning Journal** | **6 separate days:** Day 1 Watson STT/TTS, Day 2 Cloudant, Day 3 Docker, Day 4 Docker Hub, Day 5 Minikube, Day 6 Namespace (`harishtiwari1`) + IBM Container Registry. Includes **10 process screenshots** embedded in their respective days. |
+| **Cloudant Explorer** | Offline CRUD on sample database `harish_2004`: view, search, add, edit, delete, reset demo, and export JSON. Optional live read from IBM Cloudant. |
+| **Watson Voice Lab** | Instant browser text-to-speech (`speechSynthesis`) with zero credentials, or live IBM Watson Text to Speech (`en-US_MichaelV3Voice`) using runtime credentials. Includes Stop button. |
+| **Self-Check** | Runs **10 automated checks** in the browser verifying journal count, screenshot config, JSON validity, fields, rendering, search, empty state, and state restoration. |
 
 ---
 
 ## Application Screenshots
 
-All screenshots below were captured from the actual running app.
+All screenshots below were captured from the actual running web app.
 
-### 1. Overview dashboard (stats, takeaways, security notes)
+### 1. Overview dashboard (Internship Days: 6)
 
 ![Overview dashboard](screenshots/app/01-overview.png)
 
-### 2. Learning Journal — Day 1 (Watson Speech to Text and Text to Speech)
+### 2. Learning Journal — Day 1 (Watson AI)
 
-![Learning Journal Day 1](screenshots/app/02-learning-journal.png)
+![Learning Journal Day 1](screenshots/app/02-learning-journal-day1.png)
 
-### 3. Learning Journal — Day 3 (Node.js, Docker, Docker Hub and IBM Cloud)
+### 3. Learning Journal — Day 3 (Docker Local Images and Containers)
 
-Day 3 inside the app includes the 9 ordered steps, 6 copyable command cards, links to Docker Hub and the companion repo, and all 9 process screenshots in a clickable gallery (click any image to open it full size).
+![Learning Journal Day 3 Docker](screenshots/app/03-learning-journal-day3-docker.png)
 
-![Learning Journal Day 3](screenshots/app/03-learning-journal-day3.png)
+### 4. Learning Journal — Day 5 (Minikube)
 
-### 4. Cloudant Document Explorer (demo data + CRUD + live connect)
+![Learning Journal Day 5 Minikube](screenshots/app/04-learning-journal-day5-minikube.png)
 
-![Cloudant Document Explorer](screenshots/app/04-cloudant-explorer.png)
+### 5. Cloudant Document Explorer
 
-### 5. Watson Voice Lab (browser TTS and live Watson API)
+![Cloudant Document Explorer](screenshots/app/05-cloudant-explorer.png)
 
-![Watson Voice Lab](screenshots/app/05-watson-voice-lab.png)
+### 6. Watson Voice Lab
 
-### 6. Self-Check passing (10/10 checks passed)
+![Watson Voice Lab](screenshots/app/06-watson-voice-lab.png)
 
-![Self-Check 10 out of 10 passed](screenshots/app/06-self-check-passed.png)
+### 7. Self-Check (10/10 checks passed)
+
+![Self-Check 10 out of 10 passed](screenshots/app/07-self-check-passed.png)
 
 ---
 
-## How to Run (No Install Needed)
+## How to Run No Install Needed
 
-### Option 1 — Open directly (simplest)
+### Option 1 — Open `index.html` directly
 
-1. Download or clone this repository:
-   ```bash
-   git clone https://github.com/harishtiwari2005-sudo/work-flow-station.git
-   cd work-flow-station
-   ```
-2. Double-click **`index.html`** in any modern browser (Chrome, Edge, Firefox). Everything works offline in demo mode.
+```bash
+git clone https://github.com/harishtiwari2005-sudo/work-flow-station.git
+cd work-flow-station
+```
+
+Double-click **`index.html`** in Chrome, Edge, or Firefox. Everything works offline in demo mode.
 
 ### Option 2 — Local web server (recommended for live API calls)
 
@@ -114,19 +110,11 @@ From the project folder in PowerShell:
 npx serve .
 ```
 
-Or with Python (if installed):
+Then open the `http://localhost:...` address printed in the terminal.
 
-```powershell
-python -m http.server 8000
-```
+### Option 3 — GitHub Pages (live)
 
-Then open `http://localhost:8000` (or the port `serve` prints).
-
-### Option 3 — GitHub Pages (already live)
-
-This repo is deployed with GitHub Pages (**Deploy from a branch** → `main` / `/ (root)`):
-
-**https://harishtiwari2005-sudo.github.io/work-flow-station/**
+https://harishtiwari2005-sudo.github.io/work-flow-station/
 
 ---
 
@@ -134,60 +122,45 @@ This repo is deployed with GitHub Pages (**Deploy from a branch** → `main` / `
 
 ```text
 work-flow-station/
-|-- index.html                     # Single-page UI: hero, sticky nav tabs, 5 section views, forms
-|-- styles.css                     # Styling, CSS variables, responsive grids, cards, badges, status colors
-|-- app.js                         # App logic (IIFE): tabs, journal render, CRUD, live API calls, self-checks
-|-- data.js                        # Static data (window.WORKFLOW_DATA): profile, stats, journal Day 1-3, sample doc
+|-- index.html                     # Single-page UI: hero, sticky tab bar, 5 views, forms
+|-- styles.css                     # Layout, CSS variables, cards, grids, badges, status styles
+|-- app.js                         # Logic (IIFE): tabs, journal render, CRUD, live fetch, self-checks
+|-- data.js                        # window.WORKFLOW_DATA: profile, stats, 6 journal days, sample doc
 |-- data/
-|   `-- sample-document.json       # Standalone copy of the harish_2004 sample JSON document
-|-- docker-node-app/               # Day 3 Node.js + Express app and Dockerfile used for registry pushes
+|   `-- sample-document.json       # Standalone copy of the harish_2004 sample document
+|-- docker-node-app/               # Node.js + Express app and Dockerfile (Day 3 - Day 6)
 |   |-- app.js
 |   |-- Dockerfile
 |   |-- package.json
 |   |-- package-lock.json
 |   `-- .dockerignore
 |-- screenshots/
-|   |-- app/                       # 6 real UI screenshots of this web app
-|   `-- process/                   # 9 process screenshots (VS Code, Docker Hub, IBM Cloud console & terminal)
+|   |-- app/                       # 7 UI screenshots of this web app
+|   `-- process/                   # 10 process screenshots (Docker, Docker Hub, Minikube, IBM Registry)
 |-- .gitignore                     # Ignores .env, keys, logs, node_modules
-`-- README.md                      # This file
+`-- README.md                      # This documentation
 ```
 
-### How each file works
+### How the code is organized
 
-| File | Responsibility |
+| File | Details |
 | --- | --- |
-| `index.html` | Declares `<button class="tab" data-tab="...">` buttons and matching `<section id="..." class="view">` containers. Loads `styles.css`, then `data.js`, then `app.js` at the end of `<body>`. |
-| `styles.css` | Uses CSS custom properties (`--blue`, `--blue-dark`, `--ok`, `--err`, etc.). `.view { display: none; }` and `.view.active { display: block; }` handle tab switching. Grids (`.stats`, `.form-grid`, `.shot-grid`) use `auto-fit` / `minmax` to stay responsive on mobile and desktop. |
-| `data.js` | Sets `window.WORKFLOW_DATA` with `profile`, `stats` (4 cards), `journal` (3 day entries; each can have `services`, `links`, `steps`, `commands`, `images`), `sampleDocument`, `takeaways`, and `securityNotes`. Contains **no API keys**. |
-| `app.js` | Runs inside an **IIFE** `(function () { "use strict"; ... })()` so internal variables do not pollute the global scope. Reads `window.WORKFLOW_DATA` and renders into the DOM on page load. |
+| `index.html` | Buttons with `data-tab="overview\|journal\|cloudant\|watson\|tests"` switch `<section class="view" id="...">` containers by toggling the `.active` class. |
+| `styles.css` | CSS variables (`--blue`, `--ok`, `--err`, `--line`), responsive grids (`.stats`, `.form-grid`, `.shot-grid`), sticky `.tabs` navigation bar, dark code blocks `pre`, and green/red `.pass` / `.fail` test styles. |
+| `data.js` | `window.WORKFLOW_DATA` containing `profile`, `stats` (4 cards), `journal` (array of **6 day objects** — each with `day`, `title`, `summary`, `services`, optional `links`, `steps`, `commands`, and `images`), `sampleDocument`, `takeaways`, and `securityNotes`. Zero secrets stored here. |
+| `app.js` | Wrapped in an IIFE with `"use strict"`. Runs `renderOverview()`, `renderJournal()`, and `renderDocs()` on startup. |
 
-### Key JavaScript logic in `app.js`
+Key `app.js` behaviors:
 
-- **Storage & fields:**
-  - `STORAGE_KEY = "workflow_station_docs_v1"` — the `localStorage` key for offline documents.
-  - `DOC_FIELDS = ["id", "name", "department", "email", "subject", "location", "lecture_response", "lab_response"]` — the 8 editable fields in the form.
-- **Security helper (`escapeHtml`):** Every value inserted into `innerHTML` (document names, JSON previews, command text, captions, URLs) passes through `escapeHtml()`, which escapes `& < > " '`. This prevents **XSS (script injection)** even if a Cloudant document contains `<script>` tags.
-- **Cloning helper (`clone`):** Uses `JSON.parse(JSON.stringify(obj))` so editing or testing on `docs` never mutates the original `DATA.sampleDocument` reference.
-- **Tab switching (`showTab`):** Toggles `.active` on the matching section and tab button and scrolls back to the top.
-- **Journal rendering (`renderJournal`):**
-  - Builds each day card (`#day-day-1`, `#day-day-2`, `#day-day-3`).
-  - Renders service badges, `https://`-only external links (`rel="noopener noreferrer"`), numbered steps, and command cards with **Copy command** buttons (`navigator.clipboard.writeText` with a fallback message).
-  - Renders `entry.images` into a `.shot-grid` gallery (`<figure>` + `<a>` to full-size image + `<figcaption>`), with `loading="lazy"`.
-- **Local document CRUD:**
-  - `loadDocs()` reads `localStorage`; if empty, invalid, or unavailable (e.g., private mode restrictions), it falls back to `[clone(DATA.sampleDocument)]` inside a `try/catch`.
-  - **Add:** validates `id` and `name` are non-empty (shows `"id and name are required."` otherwise), generates `_id = doc.id + "-" + Date.now().toString(16)` and `_rev = "1-local"`, and adds to the top of the list.
-  - **Edit:** fills the form (`startEdit`), keeps existing `_id` and `_rev`, updates `docs[idx]`, and offers **Cancel edit**.
-  - **Delete:** removes by index, saves to `localStorage`, and refreshes the list.
-  - **Search:** filters documents by a case-insensitive substring match over `JSON.stringify(doc)`.
-  - **Reset demo:** restores the single sample document.
-  - **Export JSON:** creates a `Blob` of `JSON.stringify(docs, null, 2)` and downloads it as `harish_2004.json` using a temporary `<a download>` link.
+- **XSS protection:** `escapeHtml()` escapes `& < > " '` on every value rendered into `innerHTML` (names, JSON, command text, image paths/captions).
+- **Journal cards:** Each entry renders with an anchor ID `#day-day-1` … `#day-day-6`, service `.badge` chips, external links restricted to `https://` (`rel="noopener noreferrer"`), ordered steps, command cards with **Copy command** (`navigator.clipboard.writeText`), and a clickable screenshot grid (`<figure>` + full-size link).
+- **Local storage & CRUD:**
+  - Storage key: `workflow_station_docs_v1`.
+  - Editable fields (`DOC_FIELDS`): `id`, `name`, `department`, `email`, `subject`, `location`, `lecture_response`, `lab_response`.
+  - Add requires non-empty `id` and `name`; auto-creates `_id` (`<id>-<hex timestamp>`) and `_rev` (`"1-local"`). Edit preserves `_id` and `_rev`. Delete, Reset demo, and Export JSON (`harish_2004.json` via `Blob`) are all local.
+- **Live API calls (optional):** Use `fetch` with `Authorization: Basic base64("apikey:" + key)`. API keys entered into `<input type="password">` are **never saved to `localStorage`**. If CORS or network errors occur, a clear red message is shown and local data is preserved.
 
----
-
-## Sample Cloudant Document
-
-This is the real document structure I stored in my IBM Cloudant database `harish_2004` (also in [`data/sample-document.json`](data/sample-document.json)):
+### Sample Cloudant document (`harish_2004`)
 
 ```json
 {
@@ -204,48 +177,51 @@ This is the real document structure I stored in my IBM Cloudant database `harish
 }
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `_id`, `_rev` | Added automatically by Cloudant: unique document ID and revision number (`_rev` changes on every update). |
-| `id`, `name` | Custom profile ID and name (required by the app's form validation). |
-| `department`, `subject` | Academic details (B.Tech CSE, DBMS). |
-| `email`, `location` | Contact email and city (Prayagraj). |
-| `lecture_response`, `lab_response` | Feedback fields (`good`, `Excellent`) showing flexible schema-less JSON fields. |
+---
+
+## Built-in Self-Check 10 Automated Checks
+
+Open **Self-Check → Run checks** in the app (or on the live site). Expected result: **10/10 checks passed**.
+
+1. Data loaded with 6 journal days
+2. Database name is `harish_2004`
+3. Sample document parses as valid JSON
+4. Cloudant `_id` and `_rev` present
+5. Required profile fields present (all 8 `DOC_FIELDS`)
+6. Journal uses 10 local process screenshots (all under `screenshots/process/`)
+7. Document list renders with 1 document
+8. Search filter works (`dbms` matches the sample doc)
+9. Search returns empty state (`no-match-xyz` returns count `0`)
+10. State restored after checks (test does not alter saved data)
 
 ---
 
-## Connecting Live IBM Cloud Services (Optional)
+## Day 1: Watson Speech to Text and Text to Speech
 
-### Live Cloudant (read from browser)
+**Goal:** Provision two IBM Watson AI services on IBM Cloud in **Sydney (`au-syd`)** and call their REST APIs using `curl` with an API key.
 
-In **Cloudant Explorer → Connect to live IBM Cloudant**:
+| Service | What it does | Endpoint |
+| --- | --- | --- |
+| **Watson Speech to Text** | Converts spoken audio into a JSON transcript with confidence scores | `POST {SERVICE_URL}/v1/recognize` |
+| **Watson Text to Speech** | Converts text into natural-sounding audio saved as WAV | `POST {SERVICE_URL}/v1/synthesize?voice=en-US_MichaelV3Voice` |
 
-1. Enter your Cloudant instance URL (e.g., `https://xxxx.cloudantnosqldb.appdomain.cloud`) and your IAM API key.
-2. Database name defaults to `harish_2004`.
-3. Click **Load live documents**.
+Steps:
 
-The app sends:
+1. Log in to [IBM Cloud](https://cloud.ibm.com) → **Catalog** → search **Speech to Text** → choose region **Sydney (`au-syd`)** and Lite/Free plan → **Create**.
+2. Repeat for **Text to Speech**.
+3. On each service's **Manage / Credentials** page, copy the **API key** and **Service URL**.
+4. Run the requests below (replace `{API_KEY}` and `{SERVICE_URL}` locally — never paste real keys on GitHub):
 
-```http
-GET <CLOUDANT_URL>/<DB>/_all_docs?include_docs=true
-Authorization: Basic base64("apikey:" + API_KEY)
-```
-
-Equivalent `curl`:
+Speech to Text (FLAC audio to text):
 
 ```bash
-curl -X GET -u "apikey:{API_KEY}" \
-  "{CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true"
+curl -X POST -u "apikey:{API_KEY}" \
+  --header "Content-Type: audio/flac" \
+  --data-binary "@audio-file.flac" \
+  "{SERVICE_URL}/v1/recognize"
 ```
 
-It maps `response.rows` to `row.doc` and displays them in the explorer. If the browser blocks cross-origin requests (**CORS**) or credentials are wrong, a clear red error message appears and demo data stays safe.
-
-### Watson Text to Speech (live audio)
-
-In **Watson Voice Lab → Use live Watson Text to Speech**:
-
-1. Enter your Watson Text to Speech service URL and API key.
-2. Click **Speak (Watson API)**. The app sends a `POST` to `/v1/synthesize?voice=en-US_MichaelV3Voice` with JSON `{"text": "..."}` and `Accept: audio/wav`, converts the returned `blob` to an object URL, and plays it with `new Audio(...)`.
+Text to Speech (text to WAV audio):
 
 ```bash
 curl -X POST -u "apikey:{API_KEY}" \
@@ -256,61 +232,49 @@ curl -X POST -u "apikey:{API_KEY}" \
   "{SERVICE_URL}/v1/synthesize?voice=en-US_MichaelV3Voice"
 ```
 
-### Watson Speech to Text (Day 1 reference)
+> Windows PowerShell tip: PowerShell's `curl` is an alias for `Invoke-WebRequest`. Use `curl.exe` when pasting curl commands in PowerShell, or run them in Git Bash / Linux / macOS.
+
+You can also try both services interactively inside this app's **Watson Voice Lab** (browser speech works without any API key).
+
+---
+
+## Day 2: IBM Cloudant
+
+**Goal:** Create a managed **Cloudant NoSQL database** on IBM Cloud, create database `harish_2004`, and store a JSON document.
+
+Steps:
+
+1. IBM Cloud console → **Catalog** → search **Cloudant** → region **Sydney (`au-syd`)**, plan **Lite**, authentication **IAM** → **Create**.
+2. Open the instance and click **Launch Dashboard** (or **Service credentials** → New credential to get API key + URL for `curl`).
+3. In Cloudant Dashboard open **Databases** → **Create Database** → name **`harish_2004`** (Non-partitioned) → **Create**.
+4. Open `harish_2004` → **Create Document** → paste the sample JSON from above → **Create Document**.
+5. Cloudant automatically adds `_id` (unique ID) and `_rev` (revision version).
+
+Fetch all documents via REST API:
 
 ```bash
-curl -X POST -u "apikey:{API_KEY}" \
-  --header "Content-Type: audio/flac" \
-  --data-binary "@audio-file.flac" \
-  "{SERVICE_URL}/v1/recognize"
+curl -X GET -u "apikey:{API_KEY}" \
+  "{CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true"
 ```
 
-> **Note on `curl` in Windows PowerShell:** In Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`. Use `curl.exe` if you paste these `curl` commands into PowerShell, or run them in Git Bash / Linux / macOS terminal.
+Inside **this app**, open **Cloudant Explorer** to add, edit, search, delete, reset, or export documents offline, or expand the live-connect panel to fetch real documents from `harish_2004`.
 
 ---
 
-## Built-in Self-Check (10 Automated Checks)
+## Day 3: Docker Local Images and Containers
 
-Click **Self-Check → Run checks** in the app. All **10** checks run against the in-memory state and restore the original document list afterwards (your saved `localStorage` is not overwritten by the test).
+**Goal (this day = Docker only):** Write a Node.js + Express app, write a `Dockerfile`, build a **Docker image** locally, run a **container**, and verify it on port `7000`.
 
-1. Data loaded with 3 journal days
-2. Database name is `harish_2004`
-3. Sample document parses as valid JSON
-4. Cloudant `_id` and `_rev` present
-5. Required profile fields present (all 8 `DOC_FIELDS`)
-6. Day 3 uses local screenshot paths (9 images under `screenshots/process/`)
-7. Document list renders with 1 document
-8. Search filter works (`dbms` matches)
-9. Search returns empty state (`no-match-xyz` gives count `0`)
-10. State restored after checks
-
-Expected result: **10/10 checks passed** (verified with headless Edge and shown in the Self-Check screenshot above).
-
----
-
-## Day 3 Complete Process: Node.js, Docker, Docker Hub and IBM Cloud
-
-On Day 3 I containerized a Node.js + Express app with Docker, pushed the **image** to **Docker Hub**, created an IBM Cloud Container Registry **namespace** (`harishtiwari1`), and pushed the **same image** to **IBM Cloud Container Registry** in Sydney.
-
-### Results summary
-
-| Item | Value |
+| Concept | Meaning |
 | --- | --- |
-| Local project folder | `C:\Users\Haris\OneDrive\Desktop\Docprac` |
-| Application | Node.js + Express, listens on port `7000`, returns `Hello docker` on `/` |
-| Local image name | `harishtiwari:latest` |
-| Docker Hub repository | [`123harish/harish123`](https://hub.docker.com/r/123harish/harish123) (`latest`, `linux/amd64`, compressed size `382 MB`) |
-| IBM Cloud registry host | `au.icr.io` (Sydney / `au-syd` public endpoint) |
-| IBM Cloud namespace | `harishtiwari1` (Location: Sydney, Resource group: Default, Retention: Retain all images) |
-| IBM Cloud image path | `au.icr.io/harishtiwari1/cloudprac:latest` |
-| Image ID / index digest | `0dd01e3c1ad8` (`sha256:0dd01e3c1ad8d848533d7f8856074bd32366aec2e306a4d8cd8a641f2e82db63`) |
-| Linux manifest digest (Docker Hub Tags page) | `4524c55a4687` (`sha256:4524c55a4687...`) |
+| **Dockerfile** | Text recipe with instructions (`FROM`, `WORKDIR`, `COPY`, `RUN`, `EXPOSE`, `CMD`) to build an image |
+| **Image** | Packaged, read-only template with base OS + Node.js 20 + `express` + `app.js` |
+| **Container** | A running instance of that image on your computer |
+| **Port mapping (`-p 7000:7000`)** | Connects host port `7000` to container port `7000` so browser `localhost:7000` works |
 
-### Docker project files (included in this repo)
+Source code (full files in [`docker-node-app/`](docker-node-app)):
 
-Full files are in [`docker-node-app/`](docker-node-app):
-
-`docker-node-app/app.js`:
+`app.js`:
 
 ```javascript
 const express = require('express');
@@ -323,7 +287,7 @@ app.listen(7000, () => {
 });
 ```
 
-`docker-node-app/Dockerfile`:
+`Dockerfile`:
 
 ```dockerfile
 FROM node:20
@@ -335,122 +299,237 @@ EXPOSE 7000
 CMD ["node", "app.js"]
 ```
 
-What each Dockerfile instruction does:
-
-| Instruction | Purpose |
+| Dockerfile line | Purpose |
 | --- | --- |
-| `FROM node:20` | Uses the official Node.js 20 Linux image as the base layer |
-| `WORKDIR /app` | Creates and switches into `/app` inside the container |
-| `COPY package*.json ./` | Copies `package.json` and `package-lock.json` first so Docker caches the dependency layer |
-| `RUN npm install` | Installs `express` inside the image during the build |
-| `COPY . .` | Copies the rest of the project (`app.js`, etc.) into `/app` |
-| `EXPOSE 7000` | Documents that the app listens on container port `7000` |
-| `CMD ["node", "app.js"]` | Starts `node app.js` in the foreground when a container runs |
+| `FROM node:20` | Official Node.js 20 base image |
+| `WORKDIR /app` | Working directory inside the container |
+| `COPY package*.json ./` | Copy dependency manifests first to use Docker layer caching |
+| `RUN npm install` | Install `express` during build |
+| `COPY . .` | Copy app source (`app.js`) into `/app` |
+| `EXPOSE 7000` | Document container port 7000 |
+| `CMD ["node", "app.js"]` | Command run when a container starts |
 
-A `.dockerignore` file (`node_modules`, `npm-debug.log`, `.git`, `.env`, `.env.*`) keeps local dependencies and secret env files out of the build context and image layers.
-
-### Step 1: Build and test the Node.js app locally
-
-In VS Code I opened `Docprac` and installed Express with npm (`added 65 packages in 27s`):
+Terminal commands (PowerShell):
 
 ```powershell
 cd C:\Users\Haris\OneDrive\Desktop\Docprac
+
+# 1. Test Node.js locally first
 npm install express
 node app.js
-# Open http://localhost:7000 -> "Hello docker" (press Ctrl+C to stop)
-```
+# (Open http://localhost:7000 -> "Hello docker", then Ctrl+C)
 
-**Screenshot 1 — VS Code with `app.js` and `npm install` output:**
-
-![Node.js code and npm install in VS Code](screenshots/process/01-nodejs-npm-install-vscode.png)
-
-### Step 2: Build the Docker image and run a container
-
-```powershell
+# 2. Build the Docker image
 docker build -t harishtiwari:latest .
 docker images
+
+# 3. Run a container in background with port mapping
 docker run -d --name my-node-container -p 7000:7000 harishtiwari:latest
 docker ps
 curl.exe http://localhost:7000
 docker logs my-node-container
+
+# 4. Stop and remove when finished
+docker stop my-node-container
+docker rm my-node-container
 ```
 
-Flags explained:
+Local image details: name `harishtiwari:latest`, image ID **`0dd01e3c1ad8`**, content size **401 MB** (visible in `docker images` at the top of the Day 4 terminal screenshot). `docker-node-app/.dockerignore` excludes `node_modules` and `.env` from builds.
 
-| Flag | Meaning |
-| --- | --- |
-| `-t harishtiwari:latest` | Name and tag given to the image during `docker build` |
-| `.` | Build context: current directory (uses `./Dockerfile`) |
-| `-d` | Runs the container detached (in the background) |
-| `--name my-node-container` | Human-readable container name |
-| `-p 7000:7000` | Maps **host port 7000 → container port 7000** so the browser can reach it |
+**Screenshot — Day 3: VS Code showing the Express app, `Dockerfile`, and `npm install` (65 packages added):**
 
-**Screenshot 2 — Docker Desktop containers view (`eager_gates`, `kind_albattani`, and `minikube`):**
+![Day 3 VS Code npm install and Dockerfile](screenshots/process/01-nodejs-npm-install-vscode.png)
 
-![Docker Desktop containers and terminal](screenshots/process/02-docker-desktop-containers-minikube.png)
+---
 
-### Step 3: Push the image to Docker Hub
+## Day 4: Docker Hub Push and Pull
 
-Before pushing, create an empty public repository on [Docker Hub](https://hub.docker.com/repositories) — mine is **`123harish/harish123`**.
+**Goal (this day = Docker Hub only):** Upload the local Docker image to **Docker Hub** under repository **`123harish/harish123`** and verify it on the Docker Hub website.
+
+Before starting, create an empty public repo on [hub.docker.com](https://hub.docker.com/repositories): **Repositories → Create repository →** Name `harish123` (under account `123harish`), Public → **Create**.
+
+Terminal commands (PowerShell):
 
 ```powershell
+# 1. Authenticate with Docker Hub
 docker login
+
+# 2. Tag the local image (SOURCE local first, DESTINATION Hub second)
 docker tag harishtiwari:latest 123harish/harish123:latest
+
+# 3. Push the IMAGE to Docker Hub
 docker push 123harish/harish123:latest
+
+# 4. Pull back to verify
 docker pull 123harish/harish123:latest
 ```
 
-Tag syntax: `docker tag <LOCAL_SOURCE_IMAGE:TAG> <DOCKERHUB_USERNAME>/<REPO>:<TAG>` — **local source comes first**.
+What happened in my terminal (real run):
 
-**Screenshot 3a — Terminal: `docker tag` and `docker push` to `123harish/harish123` (digest `sha256:0dd01e3c1ad8...`):**
+- **Mistake I made:** I ran `docker tag 123harish/harish123 harishtiwari:latest` (arguments reversed) and got:
+  `Error response from daemon: No such image: 123harish/harish123:latest`
+- **Fix:** `docker tag harishtiwari:latest 123harish/harish123:latest` succeeded.
+- **Push result:** All layers uploaded (`Pushed`) and finished with `latest: digest: sha256:0dd01e3c1ad8d848533d7f8856074bd32366aec2e306a4d8cd8a641f2e82db63 size: 856`.
+- **Pull result:** `latest: Pulling from 123harish/harish123` with matching `Digest: sha256:0dd01e3c1ad8...`.
+- **Website verification:** On the Docker Hub **Tags** page for `123harish/harish123`, tag **`latest`** shows `linux/amd64`, **compressed size `382 MB`**, and image digest **`4524c55a4687`**.
 
-![Docker Hub tag push and pull in terminal](screenshots/process/03-docker-hub-tag-push-pull-terminal.png)
-
-**Screenshot 3b — Docker Hub website Tags page confirming `123harish/harish123:latest` is live (`linux/amd64`, compressed size `382 MB`, digest `4524c55a4687`):**
-
-![Docker Hub Tags page showing latest tag live](screenshots/process/04-docker-hub-tags-latest-live.png)
-
-### Step 4: IBM Cloud login, plugin and namespace `harishtiwari1`
+Anyone can run my public image with:
 
 ```powershell
-# Log in to IBM Cloud and choose account + region (Sydney / au-syd)
+docker pull 123harish/harish123:latest
+docker run -d --name harish-from-hub -p 7000:7000 123harish/harish123:latest
+curl.exe http://localhost:7000
+```
+
+**Screenshot — Day 4a: Terminal showing `docker images`, the tag-order error, correct `docker tag`, `docker push` and `docker pull`:**
+
+![Day 4 Docker Hub push and pull in terminal](screenshots/process/03-docker-hub-tag-push-pull-terminal.png)
+
+**Screenshot — Day 4b: Docker Hub website Tags page confirming `123harish/harish123:latest` is live:**
+
+![Day 4 Docker Hub Tags page showing latest live](screenshots/process/04-docker-hub-tags-latest-live.png)
+
+---
+
+## Day 5: Minikube Local Kubernetes Cluster
+
+**Goal (this day = Minikube only):** Start and verify a **local Kubernetes cluster** using **Minikube** with the **Docker** driver and manage it using `kubectl`.
+
+### My verified Minikube environment (checked live on my PC)
+
+| Item | Verified value on my system |
+| --- | --- |
+| Minikube version | `v1.39.0` (path `C:\Program Files\Kubernetes\Minikube\minikube.exe`) |
+| Driver | `docker` (Minikube runs inside a Docker container — see the `minikube` container in Docker Desktop) |
+| Container runtime | `containerd` (`containerd://2.3.4`) |
+| Kubernetes version | `v1.37.0` |
+| Profile / kubectl context | `minikube` (`kubectl config current-context` returns `minikube`) |
+| Node name, status, role | `minikube`, **Ready**, `control-plane` (1 node) |
+| Node IP | `192.168.49.2` |
+| Node OS | `Debian GNU/Linux 12 (bookworm)` |
+| Cluster components (`minikube status`) | `host: Running`, `kubelet: Running`, `apiserver: Running`, `kubeconfig: Configured` |
+
+Terminal commands (PowerShell):
+
+```powershell
+# 1. Start Minikube (creates/starts the 'minikube' container in Docker)
+minikube start
+
+# 2. Check Minikube health and version
+minikube version
+minikube status
+minikube profile list
+minikube ip
+
+# 3. Make sure kubectl targets Minikube, then check nodes
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl cluster-info
+
+# 4. Check namespaces and system pods across the whole cluster
+kubectl get namespaces
+kubectl get pods -A
+
+# 5. Pause / resume cluster when needed
+minikube stop
+minikube start
+```
+
+What `kubectl get pods -A` showed on my machine: all **9** system pods in the **`kube-system`** namespace running (`Running` / `1/1 READY`) — `coredns` (2 pods), `etcd-minikube`, `kindnet`, `kube-apiserver-minikube`, `kube-controller-manager-minikube`, `kube-proxy`, `kube-scheduler-minikube`, and `storage-provisioner`.
+
+> **Two different meanings of "namespace" (important for interviews):**
+> - **Kubernetes namespace (Day 5):** A virtual partition *inside a Kubernetes cluster* for grouping pods/services (e.g., `kube-system` holds cluster components).
+> - **IBM Cloud Container Registry namespace (Day 6):** A registry path name on IBM Cloud (`au.icr.io/<namespace>/<repo>`) used to organize pushed Docker images — mine is `harishtiwari1`. It is **not** a Kubernetes namespace.
+
+### Optional practice: run my Day 4 Docker Hub image on Minikube
+
+These are practice commands to deploy an image into Minikube (public image pulled from Docker Hub):
+
+```powershell
+kubectl create deployment harish-node --image=123harish/harish123:latest
+kubectl expose deployment harish-node --type=NodePort --port=7000
+kubectl get pods
+kubectl get services
+kubectl port-forward service/harish-node 7000:7000
+# Then open http://localhost:7000 (Ctrl+C to stop port-forward)
+```
+
+**Screenshot — Day 5a: Live verified Minikube and kubectl command outputs on my PC (`minikube status`, `profile list`, `kubectl get nodes -o wide`, `kubectl get pods -A`, `minikube ip`):**
+
+![Day 5 verified minikube status and kubectl nodes and pods](screenshots/process/10-minikube-status-kubectl-nodes-pods.png)
+
+**Screenshot — Day 5b: Docker Desktop showing the running `minikube` node container alongside `minikube status` and `kubectl version` in PowerShell:**
+
+![Day 5 Docker Desktop minikube container and minikube status](screenshots/process/02-docker-desktop-containers-minikube.png)
+
+---
+
+## Day 6: Namespace harishtiwari1 and IBM Cloud Container Registry
+
+**Goal (this day = Namespace and IBM Cloud Container Registry):** Create an IBM Cloud Container Registry **namespace** named **`harishtiwari1`** in **Sydney (`au-syd`)**, log Docker into the registry, and push the image from Day 3/4 to `au.icr.io/harishtiwari1/cloudprac:latest`.
+
+In IBM Cloud Container Registry, a **namespace** is a unique name that groups your repositories under a regional registry host:
+
+```text
+<registry-host>/<namespace>/<repository>:<tag>
+au.icr.io/harishtiwari1/cloudprac:latest
+└──┬──┘ └────┬─────┘ └───┬───┘ └──┬─┘
+registry  namespace   repository  tag
+```
+
+### 6.1 Log in to IBM Cloud and install the plugin
+
+```powershell
+# Log in to IBM Cloud. A numbered region list appears; enter 1 for au-syd (Sydney).
+# If your account uses a federated ID, use: ibmcloud login --sso
 ibmcloud login
 
-# Install the Container Registry CLI plugin
+# Install the Container Registry plug-in (installed version on my PC: container-registry[cr] 1.4.2)
 ibmcloud plugin install container-registry -r "IBM Cloud"
 
-# Create the namespace via CLI (or use the console UI below)
+# Set registry region explicitly to Sydney
+ibmcloud cr region-set au-syd
+ibmcloud cr region
+```
+
+`ibmcloud cr region` displays the registry host currently targeted by the CLI. For my namespace `harishtiwari1` created in **Sydney**, the registry host used in `docker tag` and `docker push` is always **`au.icr.io`**.
+
+**Screenshot — Day 6a: `ibmcloud login` (region `au-syd` selected) and `ibmcloud plugin install container-registry`:**
+
+![Day 6 IBM Cloud login and plugin install](screenshots/process/05-ibmcloud-login-cr-plugin.png)
+
+### 6.2 Create namespace `harishtiwari1` in Sydney
+
+CLI option:
+
+```powershell
 ibmcloud cr namespace-add harishtiwari1
 ibmcloud cr namespace-list
 ```
 
-Console UI alternative to create the namespace:
+Console UI option (how I verified it visually):
 
-1. Open [IBM Cloud console](https://cloud.ibm.com) → **Containers → Container Registry → Namespaces**.
+1. Open [IBM Cloud console](https://cloud.ibm.com) → **Containers → Container Registry → Namespaces** (direct link: https://cloud.ibm.com/containers/registry/namespaces).
 2. Click **Create namespace**.
-3. Choose **Location: Sydney**, enter **`harishtiwari1`**, Resource group **Default**, Retention policy **Retain all images**, then click **Create**.
+3. Set **Name:** `harishtiwari1`, **Location:** **Sydney**, **Resource group:** `Default`, **Retention policy:** **Retain all images** → **Create**.
 
-**Screenshot 4 — `ibmcloud login` and `ibmcloud plugin install container-registry`:**
+**Screenshot — Day 6b: Namespace `harishtiwari1` created in Sydney in the IBM Cloud console:**
 
-![IBM Cloud login and container-registry plugin](screenshots/process/05-ibmcloud-login-cr-plugin.png)
+![Day 6 namespace harishtiwari1 created in Sydney](screenshots/process/06-namespace-harishtiwari1-created.png)
 
-**Screenshot 5 — Namespace `harishtiwari1` created in IBM Cloud console (Location: Sydney):**
+### 6.3 Log Docker into IBM Registry, tag and push
 
-![Namespace harishtiwari1 created](screenshots/process/06-namespace-harishtiwari1-created.png)
-
-### Step 5: Push to IBM Cloud Container Registry and verify
-
-IBM Cloud Container Registry requires its own Docker login (`ibmcloud cr login`). Without this step, `docker push` fails with `Authorization required`.
+`ibmcloud cr login` is **mandatory** before pushing — `docker login` only covers Docker Hub, not `au.icr.io`.
 
 ```powershell
-# Log Docker into IBM Cloud Container Registry (prints: Logged in to 'au.icr.io')
+# Log Docker into IBM Cloud Container Registry (outputs: Logged in to 'au.icr.io')
 ibmcloud cr login
-ibmcloud cr region
 
-# Tag with <registry-host>/<namespace>/<repository>:<tag>
+# Tag the image with the IBM registry path
 docker tag harishtiwari:latest au.icr.io/harishtiwari1/cloudprac:latest
+# (Alternatively: docker tag 123harish/harish123:latest au.icr.io/harishtiwari1/cloudprac:latest)
 
-# Push the image
+# Push to namespace harishtiwari1
 docker push au.icr.io/harishtiwari1/cloudprac:latest
 
 # Verify from CLI
@@ -458,112 +537,73 @@ ibmcloud cr image-list
 ibmcloud cr image-digests
 ```
 
-Expected verification from `ibmcloud cr image-list`:
+Verified `ibmcloud cr image-list` output:
 
 ```text
-Repository                          Tag      Digest         Namespace
-au.icr.io/harishtiwari1/cloudprac   latest   0dd01e3c1ad8   harishtiwari1
+Repository                          Tag      Digest         Namespace       Size
+au.icr.io/harishtiwari1/cloudprac   latest   0dd01e3c1ad8   harishtiwari1   ...
 ```
 
-**Screenshot 6a — `ibmcloud cr login` (`Logged in to 'au.icr.io'`) and successful `docker push`:**
+The image digest `0dd01e3c1ad8` is **identical** on my PC, on Docker Hub, and in IBM Cloud Container Registry — proving it is the exact same image.
 
-![ibmcloud cr login and docker push success](screenshots/process/07-cr-login-push-success-terminal.png)
+**Screenshot — Day 6c: `ibmcloud cr login` (`Logged in to 'au.icr.io'`) followed by successful `docker push`:**
 
-**Screenshot 6b — Namespace `harishtiwari1` after upload: Repository count `1`, Image count `3`:**
+![Day 6 cr login and docker push success](screenshots/process/07-cr-login-push-success-terminal.png)
 
-![Namespace image count updated](screenshots/process/08-namespace-images-updated.png)
+**Screenshot — Day 6d: Namespace `harishtiwari1` showing Repository count `1` and Image count `3` after upload:**
 
-**Screenshot 7 — IBM Cloud Container Registry console showing `au.icr.io/harishtiwari1/cloudprac` inside namespace `harishtiwari1` (Sydney, Default resource group, Repository count 1, Image count 3):**
+![Day 6 namespace image count updated](screenshots/process/08-namespace-images-updated.png)
 
-![IBM Cloud Container Registry namespace verified](screenshots/process/09-ibm-registry-console-verified.png)
+**Screenshot — Day 6e: IBM Cloud Container Registry console Namespaces page showing `au.icr.io/harishtiwari1/cloudprac` inside namespace `harishtiwari1` (Sydney, Default resource group):**
 
-> **Why does Image count show `3` for 1 repository?** Modern Docker pushes an **OCI Image Index** (top-level manifest list) plus architecture/platform manifests. IBM Cloud Container Registry counts those manifest objects in "Image count", while **Repository count** stays `1` (`cloudprac`). The image digest `0dd01e3c1ad8...` matches local and Docker Hub.
+![Day 6 IBM Cloud Container Registry console verified](screenshots/process/09-ibm-registry-console-verified.png)
 
-### Image vs Container — what gets pushed
+### Image vs Container — what gets pushed to Docker Hub and IBM Cloud?
 
-| Concept | What it is | Stored in a registry? |
+| Concept | What it is | Pushed to a registry? |
 | --- | --- | --- |
-| **Image** | A packaged, read-only template containing base OS, Node.js runtime, dependencies, and app code | **Yes** — `docker push` uploads an **image** to Docker Hub or IBM Cloud Container Registry |
-| **Container** | A running (or stopped) instance of an image on a machine | **No** — containers are **not** pushed to registries |
+| **Image** | Packaged template (OS + runtime + dependencies + code) | **Yes** — `docker push` pushes an **image** |
+| **Container** | A running instance of an image on a computer | **No** — containers are never pushed; you push the image they were built from |
 
-- `docker tag` only creates a new name pointing to the **same local image ID** (`0dd01e3c1ad8`); it does not copy 1.59 GB of data on disk.
-- `docker push` uploads image **layers** and manifests. Re-pushing unchanged layers is skipped by the registry.
-- Anyone can run my public Docker Hub image:
+> **Why Image count = 3 while Repository count = 1?** A modern multi-arch Docker push uploads an **OCI Image Index** plus its platform manifests. IBM Cloud counts those manifest objects under "Image count", while all of them belong to the **1 repository** `cloudprac`.
 
-```powershell
-docker pull 123harish/harish123:latest
-docker run -d --name harish-demo -p 7000:7000 123harish/harish123:latest
-curl.exe http://localhost:7000
-```
-
-### Docker and IBM Cloud CLI command reference
-
-| Command | What it does |
-| --- | --- |
-| `docker build -t harishtiwari:latest .` | Builds an image from the `Dockerfile` in the current directory |
-| `docker images` | Lists local images |
-| `docker run -d -p 7000:7000 --name app1 harishtiwari:latest` | Starts a container in the background with port mapping |
-| `docker ps` / `docker ps -a` | Lists running containers / all containers including exited ones |
-| `docker logs -f <name>` | Streams container logs live |
-| `docker exec -it <name> sh` | Opens an interactive shell inside a running container |
-| `docker stop <name>` / `docker start <name>` | Stops / starts a container |
-| `docker rm -f <name>` | Force-removes a container (even if running) |
-| `docker rmi <image:tag>` | Removes a local image |
-| `docker tag <src>:<tag> <dest>:<tag>` | Adds a new tag/alias to an existing local image |
-| `docker login` | Logs in to Docker Hub |
-| `docker push <user>/<repo>:<tag>` | Uploads image layers and tags to Docker Hub |
-| `ibmcloud plugin install container-registry -r "IBM Cloud"` | Installs the `ibmcloud cr` plugin |
-| `ibmcloud cr login` | Logs Docker in to IBM Cloud Container Registry (`au.icr.io`) |
-| `ibmcloud cr namespace-add <name>` | Creates a namespace in the target region |
-| `ibmcloud cr namespace-list` | Lists namespaces in your IBM Cloud account |
-| `ibmcloud cr image-list` | Lists tagged images in IBM Cloud Container Registry |
-| `ibmcloud cr image-digests` | Lists image digests and tags for verification |
-
-### Errors I faced and how I fixed them
+### Errors I faced and how I fixed them (across Docker, Docker Hub, and IBM Registry)
 
 | Error I saw | Cause | Fix |
 | --- | --- | --- |
-| `docker tag 123harish/harish123 harishtiwari:latest` → `Error response from daemon: No such image: 123harish/harish123:latest` | Reversed `docker tag` arguments — the first argument must be an **existing local image** | Run `docker tag harishtiwari:latest 123harish/harish123:latest` (local first, destination second) |
-| `docker push au.icr.io/harishtiwari1/cloudprac:latest` → `error from registry: Authorization required` | Docker was not authenticated with IBM Cloud Container Registry | Run `ibmcloud login` and then `ibmcloud cr login` before `docker push` |
-| Push attempted to the wrong region host | IBM Container Registry hostnames are **regional** (`au.icr.io` for Sydney, `us.icr.io` for Dallas, `de.icr.io` for Frankfurt) | Match the hostname to the namespace location: `au.icr.io` for Sydney (`au-syd`) |
-| Container is `Up` in `docker ps`, but `http://localhost:7000` does not open | Container started **without `-p`** port mapping, so port 7000 is not published on the host | Recreate with `-p 7000:7000` (or `-p 8000:7000` if 7000 is busy) |
-| `The container name "/..." is already in use` | An existing (even stopped) container already has that name | Remove it first: `docker rm -f <name>` |
-| `docker build` fails pulling `node:20` with DNS / `no such host` error | Docker Desktop network or proxy could not resolve `registry-1.docker.io` | Check internet/proxy settings, restart Docker Desktop, and retry — base image layers are cached once pulled |
+| `docker tag 123harish/harish123 harishtiwari:latest` → `No such image: 123harish/harish123:latest` | Reversed `docker tag` arguments | Put existing local image first: `docker tag harishtiwari:latest 123harish/harish123:latest` |
+| `docker push au.icr.io/harishtiwari1/cloudprac:latest` → `Authorization required` | Not logged in to IBM Cloud Container Registry | Run `ibmcloud login` then `ibmcloud cr login` before `docker push` |
+| Using wrong IBM registry domain (`us.icr.io` / `de.icr.io` for a Sydney namespace) | Registry domains are regional | Use `au.icr.io` for Sydney (`au-syd`) namespace `harishtiwari1` |
+| Container `Up` in `docker ps`, but `localhost:7000` does not open | Started container without `-p` port mapping | Run with `-p 7000:7000` (or `-p 8000:7000` if host port is busy) |
+| `The container name "..." is already in use` | Old container still holds that name | `docker rm -f <name>` then `docker run` again |
+| `kubectl` connects to wrong cluster or fails | Current kubeconfig context is not `minikube` | Run `minikube start` and `kubectl config use-context minikube` |
 
 ---
 
 ## Git and GitHub Pages Deployment Process
 
-How I upload and update this project on GitHub:
-
 ```bash
-# Clone (first time only)
 git clone https://github.com/harishtiwari2005-sudo/work-flow-station.git
 cd work-flow-station
 
-# Stage changes, commit and push to main
 git add index.html styles.css app.js data.js README.md screenshots data docker-node-app .gitignore
 git status
-git commit -m "Add Day 3 Docker process, app screenshots, and updated documentation"
+git commit -m "Organize internship journal into 6 separate days with screenshots"
 git push origin main
 ```
 
-How **GitHub Pages** serves the live site:
-
-1. **Settings → Pages → Build and deployment** is set to **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**.
-2. Every push to `main` automatically triggers the `pages-build-deployment` workflow.
-3. Within ~30–70 seconds the new version is live at `https://harishtiwari2005-sudo.github.io/work-flow-station/` with **HTTPS enforced**.
+- GitHub Pages is enabled under **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
+- Every push to `main` triggers `pages-build-deployment`; the updated site is live at https://harishtiwari2005-sudo.github.io/work-flow-station/ in about 30–70 seconds with HTTPS enforced.
 
 ---
 
 ## Security Notes
 
-- Never commit real API keys, passwords, PATs, or `.env` files to GitHub.
-- Placeholders (`{API_KEY}`, `{SERVICE_URL}`, `{CLOUDANT_URL}`) are used in all documented commands.
-- Credentials typed into Cloudant Explorer or Watson Voice Lab stay **in browser input memory only** — they are never written to `localStorage`, cookies, or git, and are sent **only directly to your IBM Cloud service URL** in the `Authorization` header.
-- `.gitignore` ignores `.env`, `.env.*`, `*.pem`, `*.key`, `*.log`, and `node_modules/`. `.dockerignore` in `docker-node-app/` keeps `.env` and `node_modules` out of Docker images.
-- Screenshots were checked before publishing so no API keys, passwords, or personal identity documents appear in them. Personal files on my PC (such as WhatsApp chats or government ID/incentive forms) are never uploaded to public repositories.
-- If an API key is ever exposed, rotate/regenerate it immediately from the IBM Cloud dashboard.
+- Never commit API keys, passwords, PATs, or `.env` files to GitHub. Placeholders (`{API_KEY}`, `{SERVICE_URL}`, `{CLOUDANT_URL}`) are used in all documentation.
+- Credentials typed into Cloudant Explorer or Watson Voice Lab remain **in browser memory only** — never written to `localStorage` or git.
+- `.gitignore` excludes `.env`, `.env.*`, `*.pem`, `*.key`, `*.log`, and `node_modules/`. `docker-node-app/.dockerignore` excludes `.env` and `node_modules` from Docker images.
+- All published screenshots were checked so they do **not** contain passwords, API tokens, or personal identity documents. Private screenshots on my computer (WhatsApp chats, government ID/incentive forms) were deliberately **excluded**.
+- If any IBM Cloud API key is ever exposed publicly, rotate it immediately in the IBM Cloud dashboard.
 
 ---
 

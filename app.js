@@ -365,12 +365,14 @@
       results.push({ name: name, pass: Boolean(condition) });
     }
     var sample = DATA.sampleDocument;
-    check("Data loaded with 3 journal days", DATA.journal && DATA.journal.length === 3);
+    check("Data loaded with 6 journal days", DATA.journal && DATA.journal.length === 6);
     check("Database name is harish_2004", DATA.profile.database === "harish_2004");
     check("Sample document parses as valid JSON", JSON.parse(JSON.stringify(sample)).id === "harish001");
     check("Cloudant _id and _rev present", Boolean(sample._id && sample._rev));
     check("Required profile fields present", DOC_FIELDS.every(function (f) { return Object.prototype.hasOwnProperty.call(sample, f); }));
-    check("Day 3 uses local screenshot paths", Boolean(DATA.journal[2].images && DATA.journal[2].images.length === 9 && DATA.journal[2].images.every(function (im) { return /^screenshots\/process\//.test(im.src); })));
+    var journalImgs = [];
+    DATA.journal.forEach(function (entry) { if (entry.images) journalImgs = journalImgs.concat(entry.images); });
+    check("Journal uses 10 local process screenshots", journalImgs.length === 10 && journalImgs.every(function (im) { return /^screenshots\/process\//.test(im.src); }));
     var backup = clone(docs);
     docs = [clone(DATA.sampleDocument)];
     renderDocs();
