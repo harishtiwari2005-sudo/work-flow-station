@@ -167,4 +167,35 @@ pre.json { margin: 10px 0 0; max-height: 260px; }
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 
+/* Docker Guide tab */
+.btn-inline { padding: 4px 10px; font-size: 13px; margin-left: 4px; }
+.flow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.flow-step { background: #0f1f33; color: #e6f0ff; padding: 7px 12px; border-radius: 8px; font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: bold; }
+.flow-arrow { color: var(--blue); font-weight: bold; font-size: 16px; }
+.dg-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.dg-subnav a {
+  display: inline-block;
+  text-decoration: none;
+  background: #eef4fc;
+  color: var(--blue);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.dg-subnav a:hover { background: #dce9fb; }
+.note { border-radius: 10px; padding: 11px 14px; margin: 10px 0; font-size: 14.5px; border-left: 4px solid; }
+.note.info { background: #eef6ff; border-color: #2b6cb0; color: #173f6b; }
+.note.warn { background: #fff8e6; border-color: #d69e2e; color: #6b470c; }
+.table-title { color: var(--blue-mid); font-weight: bold; margin: 14px 0 6px; font-size: 15px; }
+.table-wrap { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 10px; }
+table.dg-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+table.dg-table th, table.dg-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+table.dg-table tr:last-child td { border-bottom: 0; }
+table.dg-table th { background: #eef4fc; color: var(--blue); font-weight: bold; }
+table.dg-table td:first-child { font-weight: 600; color: #1f3b5c; }
+.guide-part { scroll-margin-top: 72px; }
+.copy-msg { font-size: 13px; font-weight: bold; color: var(--ok); margin-left: 8px; }
+
 .footer { text-align: center; color: var(--muted); padding: 22px 0; font-size: 14px; }

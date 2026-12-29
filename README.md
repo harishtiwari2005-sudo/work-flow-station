@@ -19,11 +19,12 @@ An interactive, **dependency-free** web app and learning journal built for my IB
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Features (5 Modules)](#features-5-modules)
+- [Features (6 Modules)](#features-6-modules)
 - [Application Screenshots](#application-screenshots)
 - [How to Run No Install Needed](#how-to-run-no-install-needed)
 - [Project Structure and Code Walkthrough](#project-structure-and-code-walkthrough)
 - [Built-in Self-Check 10 Automated Checks](#built-in-self-check-10-automated-checks)
+- [Complete Docker Guide (Step 0 to Namespace)](#complete-docker-guide-step-0-to-namespace)
 - [Day 1: Watson Speech to Text and Text to Speech](#day-1-watson-speech-to-text-and-text-to-speech)
 - [Day 2: IBM Cloudant](#day-2-ibm-cloudant)
 - [Day 3: Docker Local Images and Containers](#day-3-docker-local-images-and-containers)
@@ -44,13 +45,15 @@ Work-Flow Station is a single-page application (SPA) written in plain **HTML, CS
 - **Offline-first:** Works without internet using demo data. Edited documents are saved in browser `localStorage`.
 - **Optional live API mode:** Enter your own IBM Cloudant or Watson API URL + API key in the browser to connect to real IBM Cloud services. Credentials stay **in browser memory only**.
 - **6-day Learning Journal inside the app:** Every task is its own day card (Day 1 to Day 6) with services badges, links, numbered steps, copyable command cards, and process screenshots.
+- **Dedicated Docker Guide tab:** A complete practical Docker handbook on the website covering npm troubleshooting (Step 0), building images & running containers (Part 1), Docker Hub push/pull (Part 2), Minikube (Part 3), and namespace `harishtiwari1` + IBM Cloud Container Registry (Part 4), plus a master error table — with **12 process screenshots**, copyable code blocks, and quick-jump pills. Each section is deep-linkable via `#dg-part-1`, `#dg-part-2`, `#dg-part-3`, `#dg-part-4`, `#dg-npm`.
 
-## Features (5 Modules)
+## Features (6 Modules)
 
 | Tab | What it does |
 | --- | --- |
 | **Overview** | Internship stats cards (Internship Days `6`, IBM Cloud Services `4`, Database `harish_2004`, Region `au-syd`), key takeaways, and security notes. |
 | **Learning Journal** | **6 separate days:** Day 1 Watson STT/TTS, Day 2 Cloudant, Day 3 Docker, Day 4 Docker Hub, Day 5 Minikube, Day 6 Namespace (`harishtiwari1`) + IBM Container Registry. Includes **10 process screenshots** embedded in their respective days. |
+| **Docker Guide** | **Complete step-by-step Docker practical guide** on one page: Step 0 (`npm -v` errors & PATH/ExecutionPolicy fixes on any PC), Part 1 (Dockerfile + `.dockerignore` + `docker build` + `docker run` + lifecycle/rebuild commands), Part 2 (Docker Hub repo `123harish/harish123` create/tag/push/pull/Tags verification), Part 3 (Minikube + `kubectl` verified cluster commands), Part 4 (namespace `harishtiwari1` + IBM Cloud `au.icr.io` login/push/verification), and a Master Error & Cheat-Sheet section. Includes **12 process screenshots** (all 10 journal shots + 2 newly captured live verification screenshots), tables, and **Copy** buttons that also work offline via `file://`. |
 | **Cloudant Explorer** | Offline CRUD on sample database `harish_2004`: view, search, add, edit, delete, reset demo, and export JSON. Optional live read from IBM Cloudant. |
 | **Watson Voice Lab** | Instant browser text-to-speech (`speechSynthesis`) with zero credentials, or live IBM Watson Text to Speech (`en-US_MichaelV3Voice`) using runtime credentials. Includes Stop button. |
 | **Self-Check** | Runs **10 automated checks** in the browser verifying journal count, screenshot config, JSON validity, fields, rendering, search, empty state, and state restoration. |
@@ -89,6 +92,22 @@ All screenshots below were captured from the actual running web app.
 
 ![Self-Check 10 out of 10 passed](screenshots/app/07-self-check-passed.png)
 
+### 8. Docker Guide — Overview, Image vs Container and Quick-Jump Navigation
+
+![Docker Guide intro and navigation](screenshots/app/08-docker-guide-intro-npm.png)
+
+### 9. Docker Guide — Part 1: Create Image & Run Container
+
+![Docker Guide build and run](screenshots/app/09-docker-guide-build-run-container.png)
+
+### 10. Docker Guide — Part 3: Minikube Local Kubernetes Cluster
+
+![Docker Guide Minikube](screenshots/app/10-docker-guide-minikube.png)
+
+### 11. Docker Guide — Part 4: Namespace & IBM Cloud Container Registry
+
+![Docker Guide Namespace and IBM Registry](screenshots/app/11-docker-guide-namespace-ibm.png)
+
 ---
 
 ## How to Run No Install Needed
@@ -122,10 +141,11 @@ https://harishtiwari2005-sudo.github.io/work-flow-station/
 
 ```text
 work-flow-station/
-|-- index.html                     # Single-page UI: hero, sticky tab bar, 5 views, forms
-|-- styles.css                     # Layout, CSS variables, cards, grids, badges, status styles
-|-- app.js                         # Logic (IIFE): tabs, journal render, CRUD, live fetch, self-checks
+|-- index.html                     # Single-page UI: hero, sticky tab bar, 6 views, forms
+|-- styles.css                     # Layout, CSS variables, cards, grids, tables, notes, badges
+|-- app.js                         # Logic (IIFE): tabs, journal & Docker Guide render, CRUD, self-checks
 |-- data.js                        # window.WORKFLOW_DATA: profile, stats, 6 journal days, sample doc
+|-- docker-guide-data.js           # Attaches window.WORKFLOW_DATA.dockerGuide (Docker Guide content)
 |-- data/
 |   `-- sample-document.json       # Standalone copy of the harish_2004 sample document
 |-- docker-node-app/               # Node.js + Express app and Dockerfile (Day 3 - Day 6)
@@ -135,8 +155,8 @@ work-flow-station/
 |   |-- package-lock.json
 |   `-- .dockerignore
 |-- screenshots/
-|   |-- app/                       # 7 UI screenshots of this web app
-|   `-- process/                   # 10 process screenshots (Docker, Docker Hub, Minikube, IBM Registry)
+|   |-- app/                       # 11 UI screenshots of this web app
+|   `-- process/                   # 12 process screenshots (npm fix, Docker, Hub, Minikube, IBM Registry)
 |-- .gitignore                     # Ignores .env, keys, logs, node_modules
 `-- README.md                      # This documentation
 ```
@@ -145,15 +165,18 @@ work-flow-station/
 
 | File | Details |
 | --- | --- |
-| `index.html` | Buttons with `data-tab="overview\|journal\|cloudant\|watson\|tests"` switch `<section class="view" id="...">` containers by toggling the `.active` class. |
-| `styles.css` | CSS variables (`--blue`, `--ok`, `--err`, `--line`), responsive grids (`.stats`, `.form-grid`, `.shot-grid`), sticky `.tabs` navigation bar, dark code blocks `pre`, and green/red `.pass` / `.fail` test styles. |
+| `index.html` | Buttons with `data-tab="overview\|journal\|docker-guide\|cloudant\|watson\|tests"` switch `<section class="view" id="...">` containers by toggling the `.active` class. Loads `data.js` → `docker-guide-data.js` → `app.js` in that order. |
+| `styles.css` | CSS variables (`--blue`, `--ok`, `--err`, `--line`), responsive grids (`.stats`, `.form-grid`, `.shot-grid`), sticky `.tabs` navigation bar, `.table-wrap` / `.dg-table` scrollable tables, `.note.info` / `.note.warn` callouts, `.flow-bar` flow pills, dark code blocks `pre`, and green/red `.pass` / `.fail` test styles. |
 | `data.js` | `window.WORKFLOW_DATA` containing `profile`, `stats` (4 cards), `journal` (array of **6 day objects** — each with `day`, `title`, `summary`, `services`, optional `links`, `steps`, `commands`, and `images`), `sampleDocument`, `takeaways`, and `securityNotes`. Zero secrets stored here. |
-| `app.js` | Wrapped in an IIFE with `"use strict"`. Runs `renderOverview()`, `renderJournal()`, and `renderDocs()` on startup. |
+| `docker-guide-data.js` | Extends `window.WORKFLOW_DATA.dockerGuide` without touching journal/sample fields: `flow`, `introTable`, global `notes`, and `parts` (Step 0 `dg-npm`, Part 1 `dg-part-1`, Part 2 `dg-part-2`, Part 3 `dg-part-3`, Part 4 `dg-part-4`, Reference `dg-errors`) — each with `tables`, `steps`, `codeBlocks`, `images`, `links`, and `notes`. |
+| `app.js` | Wrapped in an IIFE with `"use strict"`. Runs `renderOverview()`, `renderJournal()`, `renderDockerGuide()`, and `renderDocs()` on startup, plus hash deep-link routing on load. |
 
 Key `app.js` behaviors:
 
-- **XSS protection:** `escapeHtml()` escapes `& < > " '` on every value rendered into `innerHTML` (names, JSON, command text, image paths/captions).
-- **Journal cards:** Each entry renders with an anchor ID `#day-day-1` … `#day-day-6`, service `.badge` chips, external links restricted to `https://` (`rel="noopener noreferrer"`), ordered steps, command cards with **Copy command** (`navigator.clipboard.writeText`), and a clickable screenshot grid (`<figure>` + full-size link).
+- **XSS protection:** `escapeHtml()` escapes `& < > " '` on every value rendered into `innerHTML` (names, JSON, command text, table cells, image paths/captions).
+- **Journal cards:** Each entry renders with an anchor ID `#day-day-1` … `#day-day-6`, service `.badge` chips, external links restricted to `https://` (`rel="noopener noreferrer"`), ordered steps, command cards with **Copy command**, and a clickable screenshot grid (`<figure>` + full-size link).
+- **Docker Guide cards:** Renders the flow diagram pills (`app.js + Dockerfile` → `docker build` → `IMAGE` → `docker run -p 7000:7000` → `CONTAINER`), quick-jump pills, scrollable `.dg-table` tables, info/warning callouts, copyable code blocks (`Copy` → `"Copied!"` confirmation), and all 12 process screenshots. **Copy** uses `navigator.clipboard.writeText` on HTTPS and falls back to a hidden `<textarea>` + `execCommand("copy")` so copying also works offline via `file://`.
+- **Deep links:** Opening `https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-2` opens the Docker Guide tab directly at Docker Hub; `#dg-part-3` opens Minikube; `#dg-part-4` opens Namespace; `#dg-npm` opens the npm fix; `#day-day-3` opens Learning Journal Day 3.
 - **Local storage & CRUD:**
   - Storage key: `workflow_station_docs_v1`.
   - Editable fields (`DOC_FIELDS`): `id`, `name`, `department`, `email`, `subject`, `location`, `lecture_response`, `lab_response`.
@@ -193,6 +216,69 @@ Open **Self-Check → Run checks** in the app (or on the live site). Expected re
 8. Search filter works (`dbms` matches the sample doc)
 9. Search returns empty state (`no-match-xyz` returns count `0`)
 10. State restored after checks (test does not alter saved data)
+
+---
+
+## Complete Docker Guide (Step 0 to Namespace)
+
+The website's **Docker Guide** tab presents this whole workflow interactively (on the live site or offline in `index.html`). Every section has a direct link that opens that exact section on the website:
+
+| Website Docker Guide section | Covers | Direct link on live website |
+| --- | --- | --- |
+| **Step 0 · Prerequisite** (`#dg-npm`) | Node.js / npm check, why `npm -v` fails on any PC, PowerShell policy fix, PATH fix | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-npm |
+| **Part 1 · Docker Image & Container** (`#dg-part-1`) | `app.js`, `package.json`, `Dockerfile` line-by-line, `.dockerignore`, `docker build`, `docker run`, flags, lifecycle & rebuild | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-1 |
+| **Part 2 · Docker Hub Process** (`#dg-part-2`) | Create repo on Docker Hub, `docker login`, `docker tag` (correct order), `docker push`, `docker pull`, Tags page | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-2 |
+| **Part 3 · Minikube Process** (`#dg-part-3`) | `minikube start/status/profile list/ip`, `kubectl` context, `get nodes -o wide`, `get namespaces`, `get pods -A` | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-3 |
+| **Part 4 · Namespace & IBM Registry** (`#dg-part-4`) | `ibmcloud login` (`au-syd`), plugin install, namespace `harishtiwari1`, `ibmcloud cr login`, tag & push to `au.icr.io` | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-4 |
+| **Reference · Errors & Cheat-Sheet** (`#dg-errors`) | Master error-and-fix table across npm, Docker, Hub, Minikube and IBM Cloud + one practice block | https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-errors |
+
+### Step 0: Why `npm -v` errors on a PC (and how to fix it)
+
+`npm -v` needs **no internet** — it only prints the locally installed npm version. If `npm -v` fails while `node -v` works, match the error message below:
+
+| Error message you see | Cause | Exact fix |
+| --- | --- | --- |
+| `npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system.` | PowerShell `ExecutionPolicy` is `Restricted`, which blocks `npm.ps1` (`node -v` works because `node.exe` is a `.exe`, not a `.ps1` script) | Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, press **`Y`**, then `npm -v`. **No Admin rights needed** (`CurrentUser` scope only). Instant alternative without changing any setting: **`npm.cmd -v`** (or `npm.cmd install express`). |
+| `'npm' is not recognized...` / `The term 'npm' is not recognized...` | Node.js not installed, `C:\Program Files\nodejs` missing from PATH, or an old PowerShell/VS Code window opened before install | 1) Close **all** PowerShell, CMD and VS Code windows and open a new PowerShell. 2) Run `Test-Path "C:\Program Files\nodejs\npm.cmd"`. If `True`, add `C:\Program Files\nodejs` to User `Path`. If `False`, install Node.js LTS (`.msi`) from [nodejs.org](https://nodejs.org) with **Add to PATH** ticked and restart the PC. |
+| `'node' is not recognized` (both `node -v` and `npm -v` fail) | Node.js itself is not installed or install is incomplete/corrupted | Install fresh Node.js LTS from [nodejs.org](https://nodejs.org). If Node.js already shows in Settings → Apps, uninstall it first, then install fresh and restart. |
+| `npm` works in normal PowerShell, fails inside VS Code terminal | VS Code was launched before Node.js was installed and kept the old PATH | Close **all** VS Code windows completely and reopen VS Code (not just `+` for a new terminal). |
+
+PATH fix command (only when `Test-Path "C:\Program Files\nodejs\npm.cmd"` is `True`):
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";C:\Program Files\nodejs", "User")
+# Close PowerShell and open a NEW window afterwards, then run: npm -v
+```
+
+**Screenshot — Step 0 (real capture on my PC, policy left unchanged):** `node -v` returns `v26.15.1`, `npm -v` shows the `npm.ps1` `Restricted` policy block, `npm.cmd -v` returns `11.21.3`, `Get-ExecutionPolicy` shows `Restricted`, and `Test-Path` returns `True`:
+
+![Node.js and npm version check plus npm.ps1 PowerShell ExecutionPolicy fix](screenshots/process/11-nodejs-npm-version-powershell-fix.png)
+
+### Part 1 essentials: `.dockerignore`, rebuild rule and live build/run proof
+
+`.dockerignore` (keeps large local `node_modules` and any secret `.env` files out of the build context):
+
+```text
+node_modules
+npm-debug.log
+.git
+.env
+.env.*
+```
+
+**Rebuild rule:** `docker restart` does **not** load edited `app.js` code because the old code is frozen in the container's image. After editing code:
+
+```powershell
+docker rm -f my-node-container
+docker build -t harishtiwari:latest .
+docker run -d --name my-node-container -p 7000:7000 harishtiwari:latest
+```
+
+**Screenshot — Part 1 live verification on my PC:** real `docker build -t harish-guide-demo .` (layers `CACHED`), `docker images`, `docker run -d --name wfs-guide-demo -p 7000:7000 ...`, container `Up` with `0.0.0.0:7000->7000/tcp`, `curl.exe http://localhost:7000` returning **`Hello docker`** and `docker logs` printing **`hi`** (the temporary demo container and image were removed right after verification):
+
+![Live docker build, docker run, docker ps and curl verification](screenshots/process/12-docker-build-run-curl-verify.png)
+
+Parts 2, 3 and 4 (Docker Hub repo process, Minikube process, and namespace `harishtiwari1` + IBM Cloud Container Registry process) are documented in full detail below in [Day 4](#day-4-docker-hub-push-and-pull), [Day 5](#day-5-minikube-local-kubernetes-cluster) and [Day 6](#day-6-namespace-harishtiwari1-and-ibm-cloud-container-registry), and also shown side-by-side inside the website's **Docker Guide** tab.
 
 ---
 
@@ -334,7 +420,9 @@ docker stop my-node-container
 docker rm my-node-container
 ```
 
-Local image details: name `harishtiwari:latest`, image ID **`0dd01e3c1ad8`**, content size **401 MB** (visible in `docker images` at the top of the Day 4 terminal screenshot). `docker-node-app/.dockerignore` excludes `node_modules` and `.env` from builds.
+Local image details: name `harishtiwari:latest`, image ID **`0dd01e3c1ad8`**, Docker 29 `docker images` shows `DISK USAGE 1.59GB` and `CONTENT SIZE 401MB` (uncompressed; Docker Hub shows compressed `382 MB`). `docker-node-app/.dockerignore` excludes `node_modules` and `.env` from builds.
+
+> **Also see on the website:** the **Docker Guide** tab's [Part 1](https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-1) has the Dockerfile line-by-line table, `docker run` flags table, lifecycle commands (`stop`, `start`, `exec -it`, `logs -f`, `rm -f`, `rmi`), rebuild instructions, and the [live build/run proof screenshot](#complete-docker-guide-step-0-to-namespace).
 
 **Screenshot — Day 3: VS Code showing the Express app, `Dockerfile`, and `npm install` (65 packages added):**
 
@@ -374,6 +462,8 @@ What happened in my terminal (real run):
 - **Website verification:** On the Docker Hub **Tags** page for `123harish/harish123`, tag **`latest`** shows `linux/amd64`, **compressed size `382 MB`**, and image digest **`4524c55a4687`**.
 
 Anyone can run my public image with:
+
+> **Also on the website:** [Docker Guide Part 2](https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-2) has the full Docker Hub step-by-step checklist and verified values in one place.
 
 ```powershell
 docker pull 123harish/harish123:latest
@@ -445,6 +535,8 @@ What `kubectl get pods -A` showed on my machine: all **9** system pods in the **
 
 These are practice commands to deploy an image into Minikube (public image pulled from Docker Hub):
 
+> **Also on the website:** [Docker Guide Part 3](https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-3) has the verified Minikube environment table and copyable `minikube` + `kubectl` blocks.
+
 ```powershell
 kubectl create deployment harish-node --image=123harish/harish123:latest
 kubectl expose deployment harish-node --type=NodePort --port=7000
@@ -467,6 +559,8 @@ kubectl port-forward service/harish-node 7000:7000
 ## Day 6: Namespace harishtiwari1 and IBM Cloud Container Registry
 
 **Goal (this day = Namespace and IBM Cloud Container Registry):** Create an IBM Cloud Container Registry **namespace** named **`harishtiwari1`** in **Sydney (`au-syd`)**, log Docker into the registry, and push the image from Day 3/4 to `au.icr.io/harishtiwari1/cloudprac:latest`.
+
+> **Also on the website:** [Docker Guide Part 4](https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-part-4) and [Errors & Cheat-Sheet](https://harishtiwari2005-sudo.github.io/work-flow-station/#dg-errors) bring the whole namespace + `au.icr.io` process and every error fix onto one page.
 
 In IBM Cloud Container Registry, a **namespace** is a unique name that groups your repositories under a regional registry host:
 
@@ -586,9 +680,9 @@ The image digest `0dd01e3c1ad8` is **identical** on my PC, on Docker Hub, and in
 git clone https://github.com/harishtiwari2005-sudo/work-flow-station.git
 cd work-flow-station
 
-git add index.html styles.css app.js data.js README.md screenshots data docker-node-app .gitignore
+git add index.html styles.css app.js data.js docker-guide-data.js README.md screenshots data docker-node-app .gitignore
 git status
-git commit -m "Organize internship journal into 6 separate days with screenshots"
+git commit -m "Add complete Docker Guide tab (npm fix, image/container, Docker Hub, Minikube, namespace) with screenshots"
 git push origin main
 ```
 
