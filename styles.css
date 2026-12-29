@@ -158,4 +158,13 @@ pre.json { margin: 10px 0 0; max-height: 260px; }
 .test-results li.pass { color: var(--ok); background: #ecfdf3; }
 .test-results li.fail { color: var(--err); background: #fef3f2; }
 
+.service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.journal-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.journal-links .btn { text-decoration: none; display: inline-block; font-size: 14px; padding: 8px 12px; }
+.command-card { background: #fbfdff; }
+.shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+.shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fbfdff; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
 .footer { text-align: center; color: var(--muted); padding: 22px 0; font-size: 14px; }

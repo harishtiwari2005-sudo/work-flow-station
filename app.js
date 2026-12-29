@@ -67,18 +67,33 @@
   /* ---------- Journal ---------- */
   function renderJournal() {
     var html = DATA.journal.map(function (entry) {
+      var services = entry.services && entry.services.length
+        ? '<div class="service-tags">' + entry.services.map(function (s) { return '<span class="badge">' + escapeHtml(s) + "</span>"; }).join("") + "</div>"
+        : "";
+      var links = entry.links && entry.links.length
+        ? '<div class="journal-links">' + entry.links.filter(function (l) { return /^https:\/\//.test(l.url); }).map(function (l) {
+            return '<a class="btn btn-ghost" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>";
+          }).join("") + "</div>"
+        : "";
       var steps = entry.steps
         ? "<ol>" + entry.steps.map(function (s) { return "<li>" + escapeHtml(s) + "</li>"; }).join("") + "</ol>"
         : "";
       var commands = entry.commands.map(function (cmd) {
-        return '<div class="card"><div class="command-head"><h4>' + escapeHtml(cmd.name) +
+        return '<div class="card command-card"><div class="command-head"><h4>' + escapeHtml(cmd.name) +
           '</h4><button class="btn btn-ghost copy-cmd" type="button">Copy command</button></div>' +
           "<p class=\"muted\">" + escapeHtml(cmd.description) + "</p><pre>" +
           escapeHtml(cmd.code) + "</pre></div>";
       }).join("");
-      return '<div class="card"><span class="day-tag">' + escapeHtml(entry.day) + "</span>" +
+      var images = entry.images && entry.images.length
+        ? "<h3>Process screenshots</h3><div class=\"shot-grid\">" + entry.images.map(function (im) {
+            return '<figure class="shot"><a href="' + escapeHtml(im.src) + '" target="_blank" rel="noopener noreferrer">' +
+              '<img src="' + escapeHtml(im.src) + '" alt="' + escapeHtml(im.caption) + '" loading="lazy"></a>' +
+              "<figcaption>" + escapeHtml(im.caption) + "</figcaption></figure>";
+          }).join("") + "</div>"
+        : "";
+      return '<div class="card journal-day" id="day-' + escapeHtml(entry.day.replace(/\s+/g, "-").toLowerCase()) + '"><span class="day-tag">' + escapeHtml(entry.day) + "</span>" +
         "<h2>" + escapeHtml(entry.title) + "</h2><p>" + escapeHtml(entry.summary) + "</p>" +
-        steps + commands + "</div>";
+        services + links + steps + commands + images + "</div>";
     }).join("");
     $("journal-content").innerHTML = html + '<p id="journal-status" class="status" aria-live="polite"></p>';
 
@@ -350,11 +365,12 @@
       results.push({ name: name, pass: Boolean(condition) });
     }
     var sample = DATA.sampleDocument;
-    check("Data loaded with 2 journal days", DATA.journal && DATA.journal.length === 2);
+    check("Data loaded with 3 journal days", DATA.journal && DATA.journal.length === 3);
     check("Database name is harish_2004", DATA.profile.database === "harish_2004");
     check("Sample document parses as valid JSON", JSON.parse(JSON.stringify(sample)).id === "harish001");
     check("Cloudant _id and _rev present", Boolean(sample._id && sample._rev));
     check("Required profile fields present", DOC_FIELDS.every(function (f) { return Object.prototype.hasOwnProperty.call(sample, f); }));
+    check("Day 3 uses local screenshot paths", Boolean(DATA.journal[2].images && DATA.journal[2].images.length === 9 && DATA.journal[2].images.every(function (im) { return /^screenshots\/process\//.test(im.src); })));
     var backup = clone(docs);
     docs = [clone(DATA.sampleDocument)];
     renderDocs();
