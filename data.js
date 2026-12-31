@@ -9,17 +9,32 @@ window.WORKFLOW_DATA = {
     database: "harish_2004"
   },
   stats: [
-    { label: "Internship Days", value: "6" },
-    { label: "IBM Cloud Services", value: "4" },
-    { label: "Database", value: "harish_2004" },
-    { label: "Region", value: "au-syd" }
+    {
+      label: "Internship Days",
+      value: "7"
+    },
+    {
+      label: "IBM Cloud Services",
+      value: "4"
+    },
+    {
+      label: "Database",
+      value: "harish_2004"
+    },
+    {
+      label: "Region",
+      value: "au-syd"
+    }
   ],
   journal: [
     {
       day: "Day 1",
       title: "Watson Speech to Text & Text to Speech",
       summary: "Provisioned two IBM Watson AI services in the Sydney region (au-syd) and called their REST APIs with curl using an API key and service URL.",
-      services: ["Watson Speech to Text", "Watson Text to Speech"],
+      services: [
+        "Watson Speech to Text",
+        "Watson Text to Speech"
+      ],
       commands: [
         {
           name: "Speech to Text (audio → text)",
@@ -37,7 +52,9 @@ window.WORKFLOW_DATA = {
       day: "Day 2",
       title: "IBM Cloudant (NoSQL Document Database)",
       summary: "Created a managed Cloudant instance, created the harish_2004 database, and stored a JSON document with profile and feedback fields.",
-      services: ["IBM Cloudant"],
+      services: [
+        "IBM Cloudant"
+      ],
       steps: [
         "Log in to the IBM Cloud console and open Catalog.",
         "Search for Cloudant, choose region au-syd and a plan (Lite is enough for learning), then Create.",
@@ -58,10 +75,22 @@ window.WORKFLOW_DATA = {
       day: "Day 3",
       title: "Docker — Dockerfile, Image and Container (Terminal Process)",
       summary: "Went to the terminal in the Docprac project folder, checked Node.js and npm versions, installed Express, ran the app locally, created a Dockerfile, then generated a Docker image and ran a container on port 7000.",
-      services: ["Node.js", "npm", "Express", "Docker", "Dockerfile"],
+      services: [
+        "Node.js",
+        "npm",
+        "Express",
+        "Docker",
+        "Dockerfile"
+      ],
       links: [
-        { label: "Docker documentation", url: "https://docs.docker.com/get-started/" },
-        { label: "Day 3 Docker code in this repo", url: "https://github.com/harishtiwari2005-sudo/work-flow-station/tree/main/docker-node-app" }
+        {
+          label: "Docker documentation",
+          url: "https://docs.docker.com/get-started/"
+        },
+        {
+          label: "Day 3 Docker code in this repo",
+          url: "https://github.com/harishtiwari2005-sudo/work-flow-station/tree/main/docker-node-app"
+        }
       ],
       steps: [
         "Open terminal and go to the project folder: cd C:\\Users\\Haris\\OneDrive\\Desktop\\Docprac",
@@ -136,10 +165,22 @@ window.WORKFLOW_DATA = {
       day: "Day 4",
       title: "Docker Hub — Create Repository and Push Image",
       summary: "Created a public Docker Hub repository (123harish/harish123), logged in, tagged the local image, pushed it to Docker Hub, and verified by pulling and checking the Tags page.",
-      services: ["Docker Hub", "docker login", "docker tag", "docker push", "docker pull"],
+      services: [
+        "Docker Hub",
+        "docker login",
+        "docker tag",
+        "docker push",
+        "docker pull"
+      ],
       links: [
-        { label: "Docker Hub repo: 123harish/harish123", url: "https://hub.docker.com/r/123harish/harish123" },
-        { label: "Docker Hub Tags page (latest)", url: "https://hub.docker.com/r/123harish/harish123/tags" }
+        {
+          label: "Docker Hub repo: 123harish/harish123",
+          url: "https://hub.docker.com/r/123harish/harish123"
+        },
+        {
+          label: "Docker Hub Tags page (latest)",
+          url: "https://hub.docker.com/r/123harish/harish123/tags"
+        }
       ],
       steps: [
         "Create a Docker Hub account / sign in at https://hub.docker.com.",
@@ -187,10 +228,21 @@ window.WORKFLOW_DATA = {
       day: "Day 5",
       title: "Minikube — Local Kubernetes Cluster (All Commands)",
       summary: "Started a local Kubernetes cluster using Minikube with Docker driver and verified it with kubectl commands (status, nodes, namespaces, pods).",
-      services: ["Minikube", "Kubernetes", "kubectl", "Docker driver"],
+      services: [
+        "Minikube",
+        "Kubernetes",
+        "kubectl",
+        "Docker driver"
+      ],
       links: [
-        { label: "Minikube start docs", url: "https://minikube.sigs.k8s.io/docs/start/" },
-        { label: "kubectl reference", url: "https://kubernetes.io/docs/reference/kubectl/" }
+        {
+          label: "Minikube start docs",
+          url: "https://minikube.sigs.k8s.io/docs/start/"
+        },
+        {
+          label: "kubectl reference",
+          url: "https://kubernetes.io/docs/reference/kubectl/"
+        }
       ],
       steps: [
         "Make sure Docker Desktop is running.",
@@ -242,10 +294,21 @@ window.WORKFLOW_DATA = {
       day: "Day 6",
       title: "IBM Cloud Container Registry — Namespace and Image Push",
       summary: "Created IBM Cloud Container Registry namespace harishtiwari1 (Sydney, au-syd / au.icr.io), logged Docker into IBM registry, tagged the image, pushed it to the namespace, and verified it in CLI and console.",
-      services: ["IBM Cloud CLI", "IBM Cloud Container Registry", "Namespace harishtiwari1", "Docker"],
+      services: [
+        "IBM Cloud CLI",
+        "IBM Cloud Container Registry",
+        "Namespace harishtiwari1",
+        "Docker"
+      ],
       links: [
-        { label: "IBM Cloud Container Registry namespaces", url: "https://cloud.ibm.com/containers/registry/namespaces" },
-        { label: "Companion journal repo (harish-cloud-computing)", url: "https://github.com/harishtiwari2005-sudo/harish-cloud-computing" }
+        {
+          label: "IBM Cloud Container Registry namespaces",
+          url: "https://cloud.ibm.com/containers/registry/namespaces"
+        },
+        {
+          label: "Companion journal repo (harish-cloud-computing)",
+          url: "https://github.com/harishtiwari2005-sudo/harish-cloud-computing"
+        }
       ],
       steps: [
         "Login to IBM Cloud CLI (select region au-syd / Sydney).",
@@ -306,17 +369,84 @@ window.WORKFLOW_DATA = {
           caption: "IBM Cloud Container Registry console: image au.icr.io/harishtiwari1/cloudprac verified in namespace harishtiwari1."
         }
       ]
+    },
+    {
+      day: "Day 7",
+      title: "Postman API Testing - GET and POST Requests",
+      summary: "Tested IBM Cloud IAM and Cloudant REST APIs in Postman: sent a POST request to get an IBM Cloud IAM access token, then sent a GET request with Authorization Bearer header to read documents from Cloudant database harish_2004.",
+      services: [
+        "Postman",
+        "IBM Cloud IAM",
+        "IBM Cloudant",
+        "REST API"
+      ],
+      links: [
+        {
+          label: "Postman download",
+          url: "https://www.postman.com/downloads/"
+        },
+        {
+          label: "IBM Cloud IAM token API docs",
+          url: "https://cloud.ibm.com/apidocs/iam-identity-token-api"
+        },
+        {
+          label: "Cloudant API docs",
+          url: "https://cloud.ibm.com/apidocs/cloudant"
+        }
+      ],
+      steps: [
+        "Open Postman, open Workspace -> My Collection, and keep two requests ready: Post data and Get data.",
+        "POST (get access token): set method to POST and enter URL https://iam.cloud.ibm.com/identity/token",
+        "In Postman open Body tab -> choose x-www-form-urlencoded -> add keys: grant_type = urn:ibm:params:oauth:grant-type:apikey and apikey = your IBM Cloud API key.",
+        "Click Send -> response is 200 OK with JSON containing access_token (copy the access_token value).",
+        "GET (read Cloudant data): open Get data tab -> set method to GET and enter {CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true",
+        "In Headers tab set Authorization = bearer {ACCESS_TOKEN} (paste token from POST response) and Accept = application/json.",
+        "Click Send -> response is 200 OK showing total_rows (3) and rows array with document keys and value.rev.",
+        "Security: API key and access_token values are hidden (redacted) in the screenshots - never publish real keys or tokens."
+      ],
+      commands: [
+        {
+          name: "1. POST request (Postman fields - get IAM access token)",
+          description: "In Postman: Method POST, URL below, Body -> x-www-form-urlencoded with grant_type and apikey keys.",
+          code: "Method: POST\nURL: https://iam.cloud.ibm.com/identity/token\nBody (x-www-form-urlencoded):\n  grant_type = urn:ibm:params:oauth:grant-type:apikey\n  apikey     = {API_KEY}"
+        },
+        {
+          name: "2. Same POST via terminal (curl)",
+          description: "Equivalent terminal command to fetch IAM access token (replace {API_KEY} locally only).",
+          code: "curl.exe -X POST \"https://iam.cloud.ibm.com/identity/token\" -H \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"grant_type=urn:ibm:params:oauth:grant-type:apikey\" --data-urlencode \"apikey={API_KEY}\""
+        },
+        {
+          name: "3. GET request (Postman fields - read Cloudant documents)",
+          description: "In Postman: Method GET, URL below, Headers -> Authorization bearer token and Accept header.",
+          code: "Method: GET\nURL: {CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true\nHeaders:\n  Accept        = application/json\n  Authorization = bearer {ACCESS_TOKEN}"
+        },
+        {
+          name: "4. Same GET via terminal (curl)",
+          description: "Equivalent terminal command to read all documents from harish_2004 using Bearer access token.",
+          code: "curl.exe -X GET -H \"Accept: application/json\" -H \"Authorization: bearer {ACCESS_TOKEN}\" \"{CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true\""
+        }
+      ],
+      images: [
+        {
+          src: "screenshots/process/14-postman-post-iam-token.png",
+          caption: "Postman POST (Post data): https://iam.cloud.ibm.com/identity/token with grant_type and apikey body fields -> 200 OK returning access_token (API key and JWT redacted)."
+        },
+        {
+          src: "screenshots/process/13-postman-get-cloudant.png",
+          caption: "Postman GET (Get data): Authorization bearer header set -> 200 OK returning Cloudant JSON with total_rows: 3 and document rows (endpoint and bearer token redacted)."
+        }
+      ]
     }
   ],
   sampleDocument: {
-    "_id": "1f1b6539702cf26e90fd8adf0bdce197",
-    "_rev": "2-bfd5d9f4f5eadbb55545279fa127062d",
-    "id": "harish001",
-    "name": "Harish_Tiwari",
-    "department": "b_tech_cse",
-    "email": "harishtiwari2005@gmail.com",
-    "subject": "dbms",
-    "location": "prayagraj",
+    _id: "1f1b6539702cf26e90fd8adf0bdce197",
+    _rev: "2-bfd5d9f4f5eadbb55545279fa127062d",
+    id: "harish001",
+    name: "Harish_Tiwari",
+    department: "b_tech_cse",
+    email: "harishtiwari2005@gmail.com",
+    subject: "dbms",
+    location: "prayagraj",
     "lecture_response": "good",
     "lab_response": "Excellent"
   },

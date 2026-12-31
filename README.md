@@ -1,6 +1,6 @@
 # IBM Cloud Work-Flow Station
 
-An interactive, **dependency-free** web app and learning journal for my IBM Cloud internship. Each task is documented as its **own separate day** (Day 1 to Day 6) with terminal commands and real screenshots.
+An interactive, **dependency-free** web app and learning journal for my IBM Cloud internship. Each task is documented as its **own separate day** (Day 1 to Day 7 — Day 7 covers Postman GET & POST) with terminal commands and real screenshots.
 
 - **Live demo (GitHub Pages):** https://harishtiwari2005-sudo.github.io/work-flow-station/
 - **Author:** Harish Tiwari — B.Tech (Computer Science & Engineering), Prayagraj
@@ -15,11 +15,11 @@ An interactive, **dependency-free** web app and learning journal for my IBM Clou
 
 | Tab | What it does |
 | --- | --- |
-| **Overview** | Internship stats (Internship Days `6`, IBM Cloud Services `4`, Database `harish_2004`, Region `au-syd`) and security notes. |
-| **Learning Journal** | 6 separate day cards with terminal commands (copy button) and process screenshots. |
+| **Overview** | Internship stats (Internship Days `7`, IBM Cloud Services `4`, Database `harish_2004`, Region `au-syd`) and security notes. |
+| **Learning Journal** | 7 separate day cards (Day 1–6 internship tasks + Day 7 Postman GET/POST) with terminal commands (copy button) and process screenshots. |
 | **Cloudant Explorer** | Offline CRUD demo for `harish_2004` (view/search/add/edit/delete/export JSON). Optional live read from IBM Cloudant. |
 | **Watson Voice Lab** | Browser text-to-speech (no key) or IBM Watson Text to Speech with your own credentials. |
-| **Self-Check** | Runs 10 automated checks in the browser (data, rendering, search, export/restore). |
+| **Self-Check** | Runs 10 automated checks in the browser (7 journal days, 14 process screenshots, CRUD, search, export/restore). |
 
 ### Application Screenshots
 
@@ -30,6 +30,10 @@ An interactive, **dependency-free** web app and learning journal for my IBM Clou
 | Day 5 (Minikube) | Cloudant Explorer | Self-Check (10/10) |
 | --- | --- | --- |
 | ![Day 5 Minikube](screenshots/app/04-learning-journal-day5-minikube.png) | ![Cloudant Explorer](screenshots/app/05-cloudant-explorer.png) | ![Self-Check](screenshots/app/07-self-check-passed.png) |
+
+**Day 7 (Postman GET & POST) in Learning Journal:**
+
+![Day 7 Postman](screenshots/app/08-learning-journal-day7-postman.png)
 
 ---
 
@@ -58,7 +62,7 @@ work-flow-station/
 |   `-- .dockerignore
 |-- screenshots/
 |   |-- app/                   # App UI screenshots
-|   `-- process/               # Terminal/process screenshots (Docker, Hub, Minikube, IBM CR)
+|   `-- process/               # Terminal/process screenshots (Docker, Hub, Minikube, IBM CR, Postman)
 `-- README.md
 ```
 
@@ -282,6 +286,54 @@ ibmcloud cr image-digests
 ![Namespace images updated](screenshots/process/08-namespace-images-updated.png)
 
 ![IBM Cloud Container Registry console verified](screenshots/process/09-ibm-registry-console-verified.png)
+
+---
+
+## Day 7 — Postman API Testing (GET & POST)
+
+Tested IBM Cloud IAM and Cloudant REST APIs using **Postman** (workspace `Harish's Workspace`, collection `My Collection`):
+- **POST (`Post data`)** → get an IBM Cloud IAM access token using an API key.
+- **GET (`Get data`)** → read Cloudant documents from database `harish_2004` using `Authorization: bearer <token>`.
+
+### 1) POST request — Get IAM access token (`Post data`)
+
+| Postman field | Value |
+| --- | --- |
+| Method | `POST` |
+| URL | `https://iam.cloud.ibm.com/identity/token` |
+| Body tab | `x-www-form-urlencoded` |
+| Key `grant_type` | `urn:ibm:params:oauth:grant-type:apikey` |
+| Key `apikey` | `{API_KEY}` (your IBM Cloud API key — hidden in screenshot) |
+
+**Steps:** Select `POST` → paste URL → open **Body** → choose **x-www-form-urlencoded** → add `grant_type` and `apikey` rows → click **Send** → response **200 OK** returns JSON containing `access_token`.
+
+Equivalent terminal command:
+
+```powershell
+curl.exe -X POST "https://iam.cloud.ibm.com/identity/token" -H "Content-Type: application/x-www-form-urlencoded" --data-urlencode "grant_type=urn:ibm:params:oauth:grant-type:apikey" --data-urlencode "apikey={API_KEY}"
+```
+
+![Postman POST IAM token request](screenshots/process/14-postman-post-iam-token.png)
+
+### 2) GET request — Read Cloudant documents (`Get data`)
+
+| Postman field | Value |
+| --- | --- |
+| Method | `GET` |
+| URL | `{CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true` (your Cloudant service URL — hidden in screenshot) |
+| Headers tab | `Accept: application/json`, `Content-Type: application/x-www-form-urlencoded`, `Authorization: bearer {ACCESS_TOKEN}` |
+
+**Steps:** Select `GET` → paste Cloudant `_all_docs` URL → open **Headers** → add `Authorization` = `bearer` + access token copied from POST response → click **Send** → response **200 OK** returns JSON with `"total_rows": 3` and `"rows"` (`key` and `value.rev`).
+
+Equivalent terminal command:
+
+```powershell
+curl.exe -X GET -H "Accept: application/json" -H "Authorization: bearer {ACCESS_TOKEN}" "{CLOUDANT_URL}/harish_2004/_all_docs?include_docs=true"
+```
+
+![Postman GET Cloudant documents](screenshots/process/13-postman-get-cloudant.png)
+
+> **Security note:** API key, bearer token, `access_token` JWT, and private service URL are **redacted (hidden)** in the screenshots above. Never publish real keys or tokens.
 
 ---
 
