@@ -108,8 +108,6 @@
       });
     }
   }
-
-  /* ---------- Docker Guide ---------- */
   function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
@@ -130,105 +128,6 @@
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     document.body.removeChild(ta);
     done(ok);
-  }
-
-  function renderDockerGuide() {
-    var container = $("docker-guide-content");
-    var g = DATA.dockerGuide;
-    if (!container || !g) return;
-
-    function renderTable(t) {
-      var head = "<tr>" + t.columns.map(function (c) { return "<th>" + escapeHtml(c) + "</th>"; }).join("") + "</tr>";
-      var body = t.rows.map(function (row) {
-        return "<tr>" + row.map(function (cell) { return "<td>" + escapeHtml(cell) + "</td>"; }).join("") + "</tr>";
-      }).join("");
-      return (t.title ? '<div class="table-title">' + escapeHtml(t.title) + "</div>" : "") +
-        '<div class="table-wrap"><table class="dg-table"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>";
-    }
-
-    function renderNotes(notes) {
-      if (!notes || !notes.length) return "";
-      return notes.map(function (n) {
-        return '<div class="note ' + (n.type === "warn" ? "warn" : "info") + '">' + escapeHtml(n.text) + "</div>";
-      }).join("");
-    }
-
-    var flowHtml = '<div class="flow-bar">' + g.flow.map(function (step, idx) {
-      return (idx > 0 ? '<span class="flow-arrow">&rarr;</span>' : "") + '<span class="flow-step">' + escapeHtml(step) + "</span>";
-    }).join("") + "</div>";
-
-    var subnav = '<div class="dg-subnav">' + g.parts.map(function (p) {
-      return '<a href="#' + escapeHtml(p.id) + '" class="dg-jump">' + escapeHtml(p.tag) + "</a>";
-    }).join("") + "</div>";
-
-    var intro = '<div class="card guide-part" id="dg-top"><span class="day-tag">Complete Docker Guide</span>' +
-      "<h2>" + escapeHtml(g.title) + "</h2><p>" + escapeHtml(g.summary) + "</p>" +
-      flowHtml + subnav +
-      renderTable(g.introTable) +
-      renderNotes(g.notes) + "</div>";
-
-    var partsHtml = g.parts.map(function (p) {
-      var services = p.services && p.services.length
-        ? '<div class="service-tags">' + p.services.map(function (s) { return '<span class="badge">' + escapeHtml(s) + "</span>"; }).join("") + "</div>"
-        : "";
-      var links = p.links && p.links.length
-        ? '<div class="journal-links">' + p.links.filter(function (l) { return /^https:\/\//.test(l.url); }).map(function (l) {
-            return '<a class="btn btn-ghost" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>";
-          }).join("") + "</div>"
-        : "";
-      var notes = renderNotes(p.notes);
-      var tables = (p.tables || []).map(renderTable).join("");
-      var steps = p.steps && p.steps.length
-        ? "<h3>Step-by-step process</h3><ol>" + p.steps.map(function (s) { return "<li>" + escapeHtml(s) + "</li>"; }).join("") + "</ol>"
-        : "";
-      var codeBlocks = (p.codeBlocks || []).map(function (cmd, idx) {
-        return '<div class="card command-card"><div class="command-head"><h4>' + escapeHtml(cmd.name) +
-          '</h4><div><button class="btn btn-ghost copy-guide" type="button">Copy</button><span class="copy-msg" aria-live="polite"></span></div></div>' +
-          (cmd.lang ? '<span class="badge">' + escapeHtml(cmd.lang) + "</span>" : "") +
-          "<p class=\"muted\">" + escapeHtml(cmd.description || "") + "</p><pre><code>" +
-          escapeHtml(cmd.code) + "</code></pre></div>";
-      }).join("");
-      var images = p.images && p.images.length
-        ? "<h3>Screenshots &amp; proof</h3><div class=\"shot-grid\">" + p.images.map(function (im) {
-            return '<figure class="shot"><a href="' + escapeHtml(im.src) + '" target="_blank" rel="noopener noreferrer">' +
-              '<img src="' + escapeHtml(im.src) + '" alt="' + escapeHtml(im.caption) + '" loading="lazy"></a>' +
-              "<figcaption>" + escapeHtml(im.caption) + "</figcaption></figure>";
-          }).join("") + "</div>"
-        : "";
-      return '<div class="card guide-part" id="' + escapeHtml(p.id) + '"><span class="day-tag">' + escapeHtml(p.tag) + "</span>" +
-        "<h2>" + escapeHtml(p.title) + "</h2><p>" + escapeHtml(p.summary) + "</p>" +
-        services + links + notes + tables + steps + codeBlocks + images +
-        '<p><a href="#dg-top" class="dg-jump" style="text-decoration:none;font-weight:bold;color:var(--blue);">&uarr; Back to guide top</a></p></div>';
-    }).join("");
-
-    container.innerHTML = intro + partsHtml;
-
-    var jumpLinks = container.querySelectorAll(".dg-jump");
-    for (var j = 0; j < jumpLinks.length; j++) {
-      jumpLinks[j].addEventListener("click", function (event) {
-        event.preventDefault();
-        var href = this.getAttribute("href");
-        var target = href && document.getElementById(href.slice(1));
-        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-
-    var copyBtns = container.querySelectorAll(".copy-guide");
-    for (var i = 0; i < copyBtns.length; i++) {
-      copyBtns[i].addEventListener("click", function () {
-        var btn = this;
-        var card = btn.closest(".command-card");
-        var pre = card ? card.querySelector("pre") : null;
-        var msg = card ? card.querySelector(".copy-msg") : null;
-        var text = pre ? pre.textContent : "";
-        copyText(text, function (ok) {
-          if (msg) msg.textContent = ok ? "Copied!" : "Select & copy manually";
-          if (ok) {
-            setTimeout(function () { msg.textContent = ""; }, 2500);
-          }
-        });
-      });
-    }
   }
 
   /* ---------- Documents (local demo + optional live Cloudant) ---------- */
@@ -490,7 +389,7 @@
     check("Required profile fields present", DOC_FIELDS.every(function (f) { return Object.prototype.hasOwnProperty.call(sample, f); }));
     var journalImgs = [];
     DATA.journal.forEach(function (entry) { if (entry.images) journalImgs = journalImgs.concat(entry.images); });
-    check("Journal uses 10 local process screenshots", journalImgs.length === 10 && journalImgs.every(function (im) { return /^screenshots\/process\//.test(im.src); }));
+    check("Journal uses 12 local process screenshots", journalImgs.length === 12 && journalImgs.every(function (im) { return /^screenshots\/process\//.test(im.src); }));
     var backup = clone(docs);
     docs = [clone(DATA.sampleDocument)];
     renderDocs();
@@ -520,19 +419,16 @@
   /* ---------- Init ---------- */
   renderOverview();
   renderJournal();
-  renderDockerGuide();
   docs = loadDocs();
   renderDocs();
 
-  // Deep-link support: opening .../#dg-part-1 opens Docker Guide at that section;
-  // .../#day-day-3 opens the Learning Journal at Day 3.
+  // Deep-link support: .../#day-day-3 opens the Learning Journal at Day 3.
   (function () {
     var hash = (window.location.hash || "").slice(1);
     if (!hash) return;
     var target = document.getElementById(hash);
     if (!target) return;
-    if (hash.indexOf("dg-") === 0) showTab("docker-guide");
-    else if (hash.indexOf("day-day-") === 0) showTab("journal");
+    if (hash.indexOf("day-day-") === 0) showTab("journal");
     setTimeout(function () {
       if (target.scrollIntoView) target.scrollIntoView({ block: "start" });
     }, 50);

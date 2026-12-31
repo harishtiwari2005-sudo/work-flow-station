@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IBM Cloud Work-Flow Station | Harish Tiwari</title>
-  <meta name="description" content="Interactive IBM Cloud internship work-flow station: Day 1 Watson AI, Day 2 Cloudant, Day 3 Docker, Day 4 Docker Hub, Day 5 Minikube, Day 6 IBM Container Registry namespace — plus a complete Docker Guide (image, container, Docker Hub, Minikube, namespace, npm fix), Cloudant explorer, Voice Lab and Self-Check.">
+  <meta name="description" content="Interactive IBM Cloud internship work-flow station: Day 1 Watson AI, Day 2 Cloudant, Day 3 Docker (Dockerfile + image + container), Day 4 Docker Hub, Day 5 Minikube, Day 6 IBM Container Registry namespace — plus Cloudant Explorer, Watson Voice Lab and Self-Check.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,7 +15,6 @@
       <p class="subtitle">Harish Tiwari &mdash; Watson AI, Cloudant NoSQL, Docker &amp; IBM Cloud Container Registry</p>
       <div class="hero-actions">
         <button class="btn btn-primary" data-tab="journal">Open Learning Journal</button>
-        <button class="btn btn-primary" data-tab="docker-guide">Docker Complete Guide</button>
         <button class="btn btn-ghost" data-tab="cloudant">Explore Database</button>
       </div>
     </div>
@@ -25,7 +24,6 @@
     <div class="wrap tabs-inner">
       <button class="tab active" data-tab="overview">Overview</button>
       <button class="tab" data-tab="journal">Learning Journal</button>
-      <button class="tab" data-tab="docker-guide">Docker Guide</button>
       <button class="tab" data-tab="cloudant">Cloudant Explorer</button>
       <button class="tab" data-tab="watson">Watson Voice Lab</button>
       <button class="tab" data-tab="tests">Self-Check</button>
@@ -41,8 +39,7 @@
         <h2>What this station does</h2>
         <p>A self-contained, dependency-free web app for the IBM Cloud internship workflow. It works completely <strong>offline</strong> using demo data, and can optionally connect directly to your own IBM Cloud services by entering credentials in the browser at runtime.</p>
         <ul>
-          <li><strong>Learning Journal</strong> &mdash; 6 separate days (Day 1 Watson STT/TTS, Day 2 Cloudant, Day 3 Docker, Day 4 Docker Hub, Day 5 Minikube, Day 6 Namespace &amp; IBM Registry) with copyable commands and 10 process screenshots.</li>
-          <li><strong>Docker Guide</strong> &mdash; full step-by-step practical guide with screenshots: fix <code>npm -v</code> on any PC, create Docker images &amp; run containers, Docker Hub repo push/pull, Minikube cluster, and namespace <code>harishtiwari1</code> with IBM Cloud Container Registry. <button class="btn btn-ghost btn-inline" type="button" data-tab="docker-guide">Open Docker Guide &rarr;</button></li>
+          <li><strong>Learning Journal</strong> &mdash; 6 separate days (Day 1 Watson STT/TTS, Day 2 Cloudant, Day 3 Docker/Dockerfile, Day 4 Docker Hub, Day 5 Minikube, Day 6 Namespace &amp; IBM Registry) with terminal commands and process screenshots.</li>
           <li><strong>Cloudant Explorer</strong> &mdash; view, add, edit, search, delete and export JSON documents locally, or load live documents from your <code>harish_2004</code> database.</li>
           <li><strong>Watson Voice Lab</strong> &mdash; try text-to-speech in your browser or call the Watson API with your own key.</li>
           <li><strong>Self-Check</strong> &mdash; run built-in checks to verify the app logic without needing a server.</li>
@@ -61,11 +58,6 @@
     <!-- JOURNAL -->
     <section id="journal" class="view">
       <div id="journal-content"></div>
-    </section>
-
-    <!-- DOCKER GUIDE -->
-    <section id="docker-guide" class="view">
-      <div id="docker-guide-content"></div>
     </section>
 
     <!-- CLOUDANT -->
@@ -186,7 +178,6 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="docker-guide-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
